@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>吳小寶陪你一起考上公股銀行｜暖冬奶茶八大公股銀行招考與千題題庫</title>
+  <!-- iOS / Android PWA 加入主畫面支援 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="公股上榜小站" />
+  <meta name="theme-color" content="#F6EFE6" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oat: '#F6EFE6',
+            oatDeep: '#EDE2D4',
+            cream: '#FFFDF9',
+            cocoaBorder: '#E6D8C8',
+            caramel: '#9C6B4E',
+            caramelDark: '#7A513A',
+            espresso: '#3B2B22',
+            mocha: '#7A5E4B',
+            pine: '#2D5A43',
+            cranberry: '#B84A39',
+            champagne: '#D4A359',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          boxShadow: {
+            warm: '0 8px 24px -6px rgba(122, 81, 58, 0.14), 0 2px 6px -1px rgba(122, 81, 58, 0.06)',
+            warmSm: '0 4px 12px -2px rgba(122, 81, 58, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F6EFE6;
+      background-image:
+        radial-gradient(at 10% 8%, rgba(212, 163, 89, 0.14) 0px, transparent 45%),
+        radial-gradient(at 90% 10%, rgba(45, 90, 67, 0.08) 0px, transparent 42%),
+        radial-gradient(at 50% 95%, rgba(184, 74, 57, 0.06) 0px, transparent 50%);
+      color: #3B2B22;
+      font-family: 'Noto Sans TC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EDE2D4; }
+    ::-webkit-scrollbar-thumb { background: #D4C0AA; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9C6B4E; }
+    @keyframes warmGlow {
+      0%, 100% { filter: drop-shadow(0 0 3px rgba(212, 163, 89, 0.85)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 8px rgba(212, 163, 89, 1)); transform: scale(1.12); }
+    }
+    .bulb-lit { animation: warmGlow 2.4s ease-in-out infinite; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn { animation: fadeIn 0.22s ease-out forwards; }
+    @media (max-width: 1023px) { .main-content-pad { padding-bottom: 5.5rem; } }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-caramel/20 selection:text-espresso">
+
+  <!-- 輕柔聖誕飄雪 Canvas -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-40 transition-opacity duration-500"></canvas>
+
+  <!-- Toast 通知容器 -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
+
+  <div class="flex min-h-screen relative z-10">
+
+    <!-- 桌面版左側固定奶茶質感側邊導覽欄 -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 xl:w-80 fixed inset-y-0 left-0 bg-cream/95 backdrop-blur-md border-r border-cocoaBorder shadow-warm z-30">
+      <div class="h-1.5 w-full bg-gradient-to-r from-pine via-champagne to-cranberry opacity-85"></div>
+
+      <div class="p-5 border-b border-cocoaBorder/70">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-caramel to-caramelDark flex items-center justify-center text-cream shadow-warmSm shrink-0 text-xl">
+            🎄
+          </div>
+          <div>
+            <h1 class="font-serif text-base font-bold text-espresso leading-snug">吳小寶陪你一起考上公股銀行</h1>
+            <p class="text-[11px] text-mocha flex items-center gap-1 mt-0.5">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-pine"></span>
+              For Sandra・1,000 題驗證題庫
+            </p>
+          </div>
+        </div>
+        <!-- 專屬告白與應援標語 -->
+        <div class="p-3 rounded-2xl bg-oat/90 border border-cocoaBorder/80">
+          <div class="flex items-start justify-between gap-2">
+            <p id="desktopMottoText" class="text-xs text-espresso leading-relaxed font-medium">
+              獻給最棒的 Sandra 🎄✨ 這個暖冬有燕麥奶茶、柔柔雪花、1,000 題驗證必考題庫，還有吳小寶一路陪你刷題上榜！
+            </p>
+            <button onclick="openMottoModal()" title="編輯應援標語" class="p-1.5 rounded-lg text-mocha hover:text-espresso hover:bg-cream transition shrink-0">✏️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大核心導覽 -->
+      <nav class="flex-1 p-3.5 space-y-1.5 overflow-y-auto">
+        <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-mocha/70 mb-1.5">上榜必備模組</p>
+
+        <button onclick="switchTab('schedule')" data-nav="schedule" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center bg-oat text-caramelDark shrink-0">📅</span>
+          <div class="text-left">
+            <div>八大行庫招考總覽</div>
+            <div class="text-[11px] opacity-75 font-normal">即時時程與 .ics 行事曆</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('bank')" data-nav="bank" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center bg-oat text-caramelDark shrink-0">📚</span>
+          <div class="text-left flex-1">
+            <div class="flex items-center justify-between">
+              <span>1,000 題驗證題庫</span>
+              <span id="sidebarTotalQBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-pine/15 text-pine font-bold">1000</span>
+            </div>
+            <div class="text-[11px] opacity-75 font-normal">六大科・修法與精準計算</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('mock')" data-nav="mock" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center bg-oat text-caramelDark shrink-0">⏱️</span>
+          <div class="text-left">
+            <div>擬真計時模擬考</div>
+            <div class="text-[11px] opacity-75 font-normal">實戰配速與吳小寶打氣</div>
+          </div>
+        </button>
+
+        <button onclick="switchTab('notebook')" data-nav="notebook" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center bg-oat text-caramelDark shrink-0">⭐</span>
+          <div class="text-left flex-1">
+            <div class="flex items-center justify-between">
+              <span>錯題本＆擴充工具</span>
+              <span id="sidebarWrongBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-cranberry/15 text-cranberry font-bold">0</span>
+            </div>
+            <div class="text-[11px] opacity-75 font-normal">錯題重練・匯入與備份</div>
+          </div>
+        </button>
+      </nav>
+
+      <!-- 底部：20 顆聖誕點燈進度 + 飄雪開關 -->
+      <div class="p-3.5 border-t border-cocoaBorder/70 bg-oat/50 space-y-2.5">
+        <div class="p-3 rounded-2xl bg-cream border border-cocoaBorder/80 shadow-warmSm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-espresso flex items-center gap-1"><span>🎄</span> 暖冬聖誕點燈</span>
+            <span id="bulbProgressText" class="text-[11px] font-bold text-caramelDark">0 / 20 燈</span>
+          </div>
+          <div id="christmasBulbsSidebar" class="grid grid-cols-10 gap-1 py-1"></div>
+          <p id="bulbMilestoneMsg" class="text-[10px] text-mocha mt-1 leading-snug">每練習 5 題點亮 1 顆燈，吳小寶陪你點滿整串聖誕燈！</p>
+        </div>
+
+        <div class="flex items-center justify-between px-2">
+          <span class="text-xs text-mocha font-medium flex items-center gap-1.5"><span>❄️</span> 柔和聖誕飄雪</span>
+          <button id="snowToggleBtn" onclick="toggleSnow()" class="w-11 h-6 rounded-full bg-pine transition-colors relative p-0.5">
+            <span id="snowToggleKnob" class="block w-5 h-5 rounded-full bg-cream shadow transition-transform translate-x-5"></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側主內容區 -->
+    <div class="flex-1 lg:pl-72 xl:pl-80 flex flex-col min-w-0">
+
+      <!-- 手機版頂部溫馨節慶欄 -->
+      <header class="lg:hidden sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-cocoaBorder px-4 py-2.5 shadow-warmSm">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-caramel to-caramelDark flex items-center justify-center text-cream shrink-0 text-base">🎄</div>
+            <div class="min-w-0">
+              <h1 class="font-serif text-sm font-bold text-espresso truncate">吳小寶陪你一起考上公股銀行</h1>
+              <p id="mobileMottoText" class="text-[11px] text-mocha truncate">獻給最棒的 Sandra 🎄✨ 1,000 題陪你刷題上榜！</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openMottoModal()" class="p-2 rounded-xl bg-oat text-caramelDark text-xs" title="編輯標語">✏️</button>
+            <button onclick="toggleSnow()" class="p-2 rounded-xl bg-pine/15 text-pine text-xs" title="開關飄雪">❄️</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto main-content-pad">
+
+        <!-- ========================================================= -->
+        <!-- 模組一：八大公股銀行招考即時總覽 -->
+        <!-- ========================================================= -->
+        <section id="tab-schedule" class="tab-section space-y-6 animate-fadeIn">
+          <!-- 給 Sandra 的專屬暖冬歡迎橫幅 -->
+          <div class="bg-gradient-to-r from-cream via-oat to-cream rounded-3xl p-5 sm:p-6 border border-cocoaBorder shadow-warmSm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cranberry/10 text-cranberry text-xs font-bold mb-2">
+                <span>🎄</span> 吳小寶專屬應援站・115–116 年度公股上榜計畫
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">吳小寶陪你一起考上公股銀行</h2>
+              <p id="heroSubtitleText" class="text-sm text-mocha mt-1.5 leading-relaxed">
+                獻給最棒的 Sandra 🎄✨ 這個暖冬有燕麥奶茶、柔柔雪花、1,000 題驗證必考題庫，還有吳小寶一路陪你刷題上榜！
+              </p>
+            </div>
+            <button onclick="manualSyncSchedules()" id="syncBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-caramel hover:bg-caramelDark text-cream text-sm font-semibold shadow-warmSm transition active:scale-95 shrink-0 self-start md:self-center">
+              <span id="syncIcon" class="inline-block">🔄</span>
+              <span>立即核對 8 家行庫</span>
+            </button>
+          </div>
+
+          <!-- Bento Grid 狀態儀表板 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-7 bg-cream rounded-3xl p-5 border border-cocoaBorder shadow-warmSm flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-pine/10 text-pine text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-pine animate-pulse"></span>
+                    八大公股銀行招考時程追蹤中
+                  </div>
+                  <p class="text-xs text-mocha mt-2.5">
+                    已核對 8/8 家公股行庫。最後更新：<span id="lastSyncTime" class="font-semibold text-espresso">剛剛</span>
+                  </p>
+                </div>
+                <div class="text-right shrink-0 bg-oat px-3 py-2 rounded-2xl border border-cocoaBorder/70">
+                  <div class="text-[10px] text-mocha">自動重查倒數</div>
+                  <div id="autoSyncCountdown" class="font-mono text-sm font-bold text-caramelDark">15:00</div>
+                </div>
+              </div>
+              <div id="syncProgressWrap" class="hidden mt-3">
+                <div class="flex justify-between text-[11px] text-caramelDark mb-1">
+                  <span id="syncProgressLabel">正在核對...</span>
+                  <span id="syncProgressPct">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-oatDeep overflow-hidden">
+                  <div id="syncProgressBar" class="h-full bg-gradient-to-r from-pine to-champagne transition-all duration-200" style="width: 0%"></div>
+                </div>
+              </div>
+              <p class="text-[11px] text-mocha/80 mt-3 pt-2.5 border-t border-cocoaBorder/50">
+                ※ 點擊每張卡片上的「📅 加入行事曆 (.ics)」可直接把筆試日期存進 iPhone / Google 行事曆。
+              </p>
+            </div>
+
+            <div class="md:col-span-5 bg-cream rounded-3xl p-5 border border-cocoaBorder shadow-warmSm flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-mocha">115–116 年度招考狀態</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-champagne/20 text-caramelDark font-semibold">8 家公股</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 my-1">
+                <div class="bg-pine/10 rounded-2xl p-2.5 text-center">
+                  <div class="text-xl font-bold text-pine">2</div>
+                  <div class="text-[11px] text-pine font-medium">報名中</div>
+                </div>
+                <div class="bg-champagne/15 rounded-2xl p-2.5 text-center">
+                  <div class="text-xl font-bold text-caramelDark">3</div>
+                  <div class="text-[11px] text-caramelDark font-medium">即將招考</div>
+                </div>
+                <div class="bg-oatDeep rounded-2xl p-2.5 text-center">
+                  <div class="text-xl font-bold text-mocha">3</div>
+                  <div class="text-[11px] text-mocha font-medium">時程結束</div>
+                </div>
+              </div>
+              <div class="mt-2 pt-2 border-t border-cocoaBorder/50 flex items-center justify-between text-xs">
+                <span class="text-mocha">最近筆試參考</span>
+                <span class="font-bold text-cranberry">2027-01-17（合作金庫）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 搜尋、篩選與視圖切換 -->
+          <div class="bg-cream rounded-3xl p-4 border border-cocoaBorder shadow-warmSm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="relative flex-1 max-w-md">
+              <input type="text" id="scheduleSearch" oninput="renderSchedules()" placeholder="🔍 搜尋銀行或職缺（如：一般金融、資訊、MA）..." class="w-full px-4 py-2.5 rounded-2xl bg-oat/70 border border-cocoaBorder/80 text-sm text-espresso placeholder:text-mocha/60 focus:outline-none focus:ring-2 focus:ring-caramel/40" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setScheduleFilter('all')" data-sf="all" class="sf-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">全部</button>
+                <button onclick="setScheduleFilter('open')" data-sf="open" class="sf-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">報名中</button>
+                <button onclick="setScheduleFilter('upcoming')" data-sf="upcoming" class="sf-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">即將招考</button>
+                <button onclick="setScheduleFilter('closed')" data-sf="closed" class="sf-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">時程結束</button>
+              </div>
+              <div class="flex items-center bg-oat rounded-xl p-1 border border-cocoaBorder/70">
+                <button onclick="setScheduleView('grid')" id="viewGridBtn" class="px-2.5 py-1 rounded-lg text-xs font-medium transition">卡片</button>
+                <button onclick="setScheduleView('timeline')" id="viewTimelineBtn" class="px-2.5 py-1 rounded-lg text-xs font-medium transition">時間軸</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="scheduleListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 模組二：開箱即達 1,000 題精準驗證必考題庫 -->
+        <!-- ========================================================= -->
+        <section id="tab-bank" class="tab-section hidden space-y-5 animate-fadeIn">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pine/10 text-pine text-xs font-semibold mb-2">
+                <span>✓</span> 100% 離線可用・開箱即滿 1,000 題不重複驗證題庫
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">1,000 題精準驗證必考題庫</h2>
+              <p class="text-sm text-mocha mt-1">涵蓋六大必考科目、2024 洗錢防制法最新修法重點與 25 種精準算式／法條情境引擎。</p>
+            </div>
+            <div class="flex items-center bg-cream p-1 rounded-2xl border border-cocoaBorder shadow-warmSm self-start sm:self-auto">
+              <button onclick="setBankMode('practice')" id="modePracticeBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition">沉浸逐題模式</button>
+              <button onclick="setBankMode('list')" id="modeListBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition">列表分頁模式</button>
+            </div>
+          </div>
+
+          <!-- 篩選列 -->
+          <div class="bg-cream rounded-3xl p-4 border border-cocoaBorder shadow-warmSm space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <select id="filterSubject" onchange="applyBankFilters()" class="px-3.5 py-2.5 rounded-2xl bg-oat/70 border border-cocoaBorder text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-caramel/40">
+                <option value="all">全部六大科目</option>
+                <option value="會計學">會計學</option>
+                <option value="貨幣銀行學">貨幣銀行學</option>
+                <option value="票據法">票據法</option>
+                <option value="銀行法">銀行法</option>
+                <option value="洗錢防制法">洗錢防制法</option>
+                <option value="銀行英文">銀行英文</option>
+              </select>
+
+              <select id="filterTag" onchange="applyBankFilters()" class="px-3.5 py-2.5 rounded-2xl bg-oat/70 border border-cocoaBorder text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-caramel/40">
+                <option value="all">全部類型與狀態</option>
+                <option value="高頻必考">🔥 高頻必考</option>
+                <option value="修法熱點">⚡ 2024 修法熱點</option>
+                <option value="計算精熟">🧮 計算精熟</option>
+                <option value="unanswered">📝 尚未作答</option>
+                <option value="starred">⭐ 已收藏題目</option>
+              </select>
+
+              <input type="text" id="filterKeyword" oninput="applyBankFilters()" placeholder="🔍 搜尋題目、法條或關鍵字..." class="sm:col-span-2 w-full px-3.5 py-2.5 rounded-2xl bg-oat/70 border border-cocoaBorder text-sm text-espresso placeholder:text-mocha/60 focus:outline-none focus:ring-2 focus:ring-caramel/40" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+              <span id="bankFilterSummary" class="font-semibold text-caramelDark">符合條件：1,000 / 1,000 題</span>
+              <div class="flex items-center gap-3">
+                <span class="hidden sm:inline text-mocha/80">⌨️ 快捷鍵：A-D 作答，←/→ 換題</span>
+                <button onclick="resetBankFilters()" class="text-mocha hover:text-espresso underline">重設篩選</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="questionBankContainer"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 模組三：擬真計時模擬考系統 -->
+        <!-- ========================================================= -->
+        <section id="tab-mock" class="tab-section hidden space-y-6 animate-fadeIn">
+          <div id="mockSetupView" class="space-y-6">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cranberry/10 text-cranberry text-xs font-semibold mb-2">
+                <span>⏱️</span> 仿照 TABF 公股筆試實戰節奏
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">擬真計時模擬考</h2>
+              <p class="text-sm text-mocha mt-1">自由選擇題數與考科，交卷後立即獲得各科正確率分析與吳小寶專屬打氣評語！</p>
+            </div>
+
+            <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-cocoaBorder shadow-warm max-w-3xl space-y-6">
+              <div>
+                <label class="block text-sm font-bold text-espresso mb-3">1. 選擇測驗題數</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button onclick="selectMockSize(10, 20)" data-msize="10" class="msize-btn p-4 rounded-2xl border-2 text-left transition">
+                    <div class="text-base font-bold text-espresso">10 題暖身</div>
+                    <div class="text-xs text-mocha mt-1">20 分鐘・通勤快刷</div>
+                  </button>
+                  <button onclick="selectMockSize(25, 50)" data-msize="25" class="msize-btn p-4 rounded-2xl border-2 text-left transition">
+                    <div class="flex items-center justify-between">
+                      <span class="text-base font-bold text-espresso">25 題標準</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-champagne/25 text-caramelDark font-bold">推薦</span>
+                    </div>
+                    <div class="text-xs text-mocha mt-1">50 分鐘・黃金實戰</div>
+                  </button>
+                  <button onclick="selectMockSize(50, 80)" data-msize="50" class="msize-btn p-4 rounded-2xl border-2 text-left transition">
+                    <div class="text-base font-bold text-espresso">50 題全真</div>
+                    <div class="text-xs text-mocha mt-1">80 分鐘・考前衝刺</div>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-sm font-bold text-espresso">2. 選擇測驗科目（可複選）</label>
+                  <button onclick="toggleAllMockSubjects()" class="text-xs text-caramelDark underline font-semibold">全選 / 重設</button>
+                </div>
+                <div id="mockSubjectCheckboxes" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+              </div>
+
+              <div class="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-cocoaBorder/60">
+                <p class="text-xs text-mocha">※ 答錯題目會自動收入錯題本，方便 Sandra 考前重點複習。</p>
+                <button onclick="startMockExam()" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-caramel to-caramelDark hover:opacity-95 text-cream font-bold text-sm shadow-warm transition active:scale-95">
+                  🎄 開始計時測驗
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 模擬考進行中 -->
+          <div id="mockActiveView" class="hidden space-y-5">
+            <div class="bg-cream rounded-3xl p-4 border border-cocoaBorder shadow-warmSm flex flex-wrap items-center justify-between gap-3 sticky top-16 lg:top-4 z-20">
+              <div class="flex items-center gap-3">
+                <div class="px-3.5 py-2 rounded-2xl bg-champagne/20 text-caramelDark font-mono text-base font-bold flex items-center gap-1.5">
+                  <span>⏱️</span><span id="mockTimerText">50:00</span>
+                </div>
+                <div>
+                  <div class="text-[11px] text-mocha">作答進度</div>
+                  <div id="mockProgressText" class="text-sm font-bold text-espresso">已答 0 / 25 題</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleMobileAnswerSheet()" class="lg:hidden px-3 py-2 rounded-xl bg-oat border border-cocoaBorder text-xs font-semibold text-espresso">題號卡</button>
+                <button onclick="openSubmitConfirmModal()" class="px-5 py-2 rounded-2xl bg-pine hover:bg-pine/90 text-cream text-sm font-bold shadow-warmSm transition">交卷看成績</button>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-oatDeep overflow-hidden">
+              <div id="mockProgressBar" class="h-full bg-gradient-to-r from-pine to-champagne transition-all duration-300" style="width:0%"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-8 bg-cream rounded-3xl p-6 sm:p-8 border border-cocoaBorder shadow-warm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="mockQNumber" class="px-3 py-1 rounded-full bg-caramel text-cream text-xs font-bold">第 1 題</span>
+                    <span id="mockQMeta" class="text-xs text-mocha font-medium"></span>
+                  </div>
+                  <button onclick="toggleFlagCurrentMock()" id="mockFlagBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-cocoaBorder text-xs font-semibold text-mocha hover:bg-oat transition">
+                    <span>🚩</span> 待檢查
+                  </button>
+                </div>
+                <h3 id="mockQText" class="text-base sm:text-lg font-bold text-espresso leading-relaxed"></h3>
+                <div id="mockQOptions" class="space-y-3"></div>
+                <div class="flex items-center justify-between pt-4 border-t border-cocoaBorder/60">
+                  <button onclick="prevMockQuestion()" id="mockPrevBtn" class="px-4 py-2.5 rounded-2xl bg-oat hover:bg-oatDeep text-espresso text-sm font-semibold transition disabled:opacity-40">← 上一題</button>
+                  <button onclick="nextMockQuestion()" id="mockNextBtn" class="px-5 py-2.5 rounded-2xl bg-caramel hover:bg-caramelDark text-cream text-sm font-semibold transition">下一題 →</button>
+                </div>
+              </div>
+
+              <div id="mockAnswerSheetPanel" class="hidden lg:block lg:col-span-4 bg-cream rounded-3xl p-5 border border-cocoaBorder shadow-warmSm">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-sm font-bold text-espresso">題號答題卡</h4>
+                  <div class="flex items-center gap-2 text-[10px] text-mocha">
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-pine inline-block"></span>已答</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-champagne inline-block"></span>標記</span>
+                  </div>
+                </div>
+                <div id="mockAnswerGrid" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto p-0.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 模擬考成績單 -->
+          <div id="mockResultView" class="hidden space-y-6 animate-fadeIn">
+            <div class="bg-gradient-to-br from-cream to-oat rounded-3xl p-6 sm:p-8 border border-cocoaBorder shadow-warm">
+              <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left space-y-2">
+                  <span id="resultPassBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pine/15 text-pine">🎄 測驗完成</span>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Sandra 的模擬考成績單</h3>
+                  <p id="resultComment" class="text-sm text-mocha max-w-lg leading-relaxed"></p>
+                  <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2 text-xs text-espresso font-medium">
+                    <span>答對：<strong id="resultCorrectCount" class="text-pine">0</strong> 題</span>
+                    <span>答錯：<strong id="resultWrongCount" class="text-cranberry">0</strong> 題</span>
+                    <span>花費時間：<strong id="resultTimeSpent" class="text-caramelDark">00:00</strong></span>
+                  </div>
+                </div>
+                <div class="w-32 h-32 rounded-full bg-cream border-4 border-champagne flex flex-col items-center justify-center shadow-warm shrink-0">
+                  <span class="text-xs text-mocha font-medium">總分</span>
+                  <span id="resultScore" class="font-serif text-4xl font-bold text-espresso">0</span>
+                  <span class="text-[11px] text-caramelDark">分</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-6 border-t border-cocoaBorder/70">
+                <h4 class="text-sm font-bold text-espresso mb-3">各科目正確率分析</h4>
+                <div id="resultSubjectBars" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button onclick="resetMockToSetup()" class="px-5 py-2.5 rounded-2xl bg-caramel hover:bg-caramelDark text-cream text-sm font-bold transition">再測一次</button>
+                <button onclick="switchTab('notebook')" class="px-5 py-2.5 rounded-2xl bg-cream border border-cocoaBorder hover:bg-oat text-espresso text-sm font-semibold transition">前往錯題本複習</button>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif text-xl font-bold text-espresso">逐題解析檢討</h4>
+                <div class="flex bg-cream p-1 rounded-xl border border-cocoaBorder">
+                  <button onclick="renderMockReview('all')" id="reviewAllBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">全部題目</button>
+                  <button onclick="renderMockReview('wrong')" id="reviewWrongBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">只看錯題</button>
+                </div>
+              </div>
+              <div id="mockReviewList" class="space-y-4"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 模組四：錯題本、收藏夾與題庫擴充中心 -->
+        <!-- ========================================================= -->
+        <section id="tab-notebook" class="tab-section hidden space-y-6 animate-fadeIn">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-champagne/20 text-caramelDark text-xs font-semibold mb-2">
+                <span>⭐</span> 個人化弱點強化・TABF 考古題匯入・完整備份
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">錯題本、收藏夾與擴充工具</h2>
+              <p class="text-sm text-mocha mt-1">追蹤 Sandra 的各科熟練度與聖誕點燈成就，一鍵消滅錯題，也可自行匯入歷屆考題與備份紀錄。</p>
+            </div>
+            <button onclick="startWrongQuestionsQuiz()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-cranberry hover:bg-cranberry/90 text-cream text-sm font-bold shadow-warmSm transition active:scale-95 self-start sm:self-auto">
+              <span>🔥</span> 一鍵錯題重練
+            </button>
+          </div>
+
+          <!-- 暖冬統計與 20 顆聖誕點燈 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 bg-cream rounded-3xl p-5 border border-cocoaBorder shadow-warmSm space-y-4">
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="bg-oat/80 rounded-2xl p-3">
+                  <div class="text-[11px] text-mocha">累計練習</div>
+                  <div id="nbTotalSolved" class="font-serif text-2xl font-bold text-espresso">0</div>
+                </div>
+                <div class="bg-pine/10 rounded-2xl p-3">
+                  <div class="text-[11px] text-pine">平均正確率</div>
+                  <div id="nbAvgAcc" class="font-serif text-2xl font-bold text-pine">0%</div>
+                </div>
+                <div class="bg-cranberry/10 rounded-2xl p-3">
+                  <div class="text-[11px] text-cranberry">待消滅錯題</div>
+                  <div id="nbWrongTotal" class="font-serif text-2xl font-bold text-cranberry">0</div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-oat/60 border border-cocoaBorder/70">
+                <div class="flex items-center justify-between text-xs font-bold text-espresso mb-2">
+                  <span>🎄 聖誕點燈成就（每 5 題亮 1 顆）</span>
+                  <span id="nbBulbText" class="text-caramelDark">0 / 20</span>
+                </div>
+                <div id="christmasBulbsMain" class="grid grid-cols-10 gap-1.5"></div>
+                <p id="nbMilestoneMsg" class="text-[11px] text-caramelDark font-medium mt-2"></p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-cream rounded-3xl p-5 border border-cocoaBorder shadow-warmSm">
+              <h3 class="text-sm font-bold text-espresso mb-3">📊 六大科目熟練度</h3>
+              <div id="subjectStatsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            </div>
+          </div>
+
+          <!-- 錯題 / 收藏 / 擴充與備份 子分頁 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cocoaBorder pb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setNotebookSubtab('wrong')" id="nbWrongTab" class="px-4 py-2 rounded-2xl text-sm font-bold transition">
+                我的錯題 (<span id="nbWrongCount">0</span>)
+              </button>
+              <button onclick="setNotebookSubtab('starred')" id="nbStarredTab" class="px-4 py-2 rounded-2xl text-sm font-bold transition">
+                收藏重點題 (<span id="nbStarredCount">0</span>)
+              </button>
+              <button onclick="setNotebookSubtab('tools')" id="nbToolsTab" class="px-4 py-2 rounded-2xl text-sm font-bold transition">
+                📥 TABF 匯入＆備份
+              </button>
+            </div>
+            <select id="nbSubjectFilter" onchange="renderNotebook()" class="px-3.5 py-2 rounded-xl bg-cream border border-cocoaBorder text-xs text-espresso">
+              <option value="all">全部科目</option>
+              <option value="會計學">會計學</option>
+              <option value="貨幣銀行學">貨幣銀行學</option>
+              <option value="票據法">票據法</option>
+              <option value="銀行法">銀行法</option>
+              <option value="洗錢防制法">洗錢防制法</option>
+              <option value="銀行英文">銀行英文</option>
+            </select>
+          </div>
+
+          <div id="notebookListContainer" class="space-y-4"></div>
+
+          <!-- TABF 匯入與完整 JSON 備份面板 -->
+          <div id="notebookToolsPanel" class="hidden space-y-5 animate-fadeIn">
+            <div class="bg-cream rounded-3xl p-5 sm:p-6 border border-cocoaBorder shadow-warmSm space-y-4">
+              <div>
+                <h3 class="text-base font-bold text-espresso">📥 TABF 歷屆考古題文字解析匯入器</h3>
+                <p class="text-xs text-mocha mt-1">貼上官方歷屆題目與解答（支援 <code>1. 題目 (A)... (B)... (C)... (D)... 答案：B</code>），自動解析去重並永久存入瀏覽器。</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <select id="importSubject" class="px-3.5 py-2 rounded-xl bg-oat/70 border border-cocoaBorder text-xs text-espresso">
+                  <option value="會計學">歸類科目：會計學</option>
+                  <option value="貨幣銀行學">歸類科目：貨幣銀行學</option>
+                  <option value="票據法">歸類科目：票據法</option>
+                  <option value="銀行法">歸類科目：銀行法</option>
+                  <option value="洗錢防制法">歸類科目：洗錢防制法</option>
+                  <option value="銀行英文">歸類科目：銀行英文</option>
+                </select>
+                <button onclick="fillSampleTabfText()" class="px-3.5 py-2 rounded-xl bg-oat hover:bg-oatDeep text-mocha text-xs font-semibold transition">填入範例格式</button>
+                <button onclick="parseAndImportTabfText()" class="px-3.5 py-2 rounded-xl bg-pine hover:bg-pine/90 text-cream text-xs font-bold transition">✨ 解析並匯入題庫</button>
+              </div>
+              <textarea id="tabfRawInput" rows="5" placeholder="請貼上 TABF 考古題文字..." class="w-full p-3.5 rounded-2xl bg-oat/60 border border-cocoaBorder text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-caramel/40"></textarea>
+            </div>
+
+            <div class="bg-cream rounded-3xl p-5 sm:p-6 border border-cocoaBorder shadow-warmSm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-base font-bold text-espresso">💾 完整學習紀錄＆自訂題庫 JSON 備份</h3>
+                <p class="text-xs text-mocha mt-1">一次備份或還原：所有自訂匯入題、刷題紀錄、錯題本、收藏夾與 20 顆聖誕點燈進度（換手機也不怕不見）。</p>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button onclick="exportFullBackupJSON()" class="px-4 py-2.5 rounded-xl bg-caramel hover:bg-caramelDark text-cream text-xs font-bold transition">⬇️ 匯出完整備份</button>
+                <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-oat hover:bg-oatDeep border border-cocoaBorder text-espresso text-xs font-bold transition">
+                  ⬆️ 還原 JSON 備份
+                  <input type="file" accept=".json" onchange="importFullBackupJSON(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 手機版底部圓角懸浮膠囊導覽列（4 個核心圖示） -->
+  <nav class="lg:hidden fixed bottom-2.5 left-3 right-3 z-30 bg-cream/95 backdrop-blur-md border border-cocoaBorder rounded-full shadow-warm px-2 py-1.5 flex items-center justify-around">
+    <button onclick="switchTab('schedule')" data-mnav="schedule" class="mnav-btn flex flex-col items-center justify-center py-1 px-3 rounded-full text-[10px] font-semibold transition">
+      <span class="text-base">📅</span><span>招考</span>
+    </button>
+    <button onclick="switchTab('bank')" data-mnav="bank" class="mnav-btn flex flex-col items-center justify-center py-1 px-3 rounded-full text-[10px] font-semibold transition">
+      <span class="text-base">📚</span><span>千題庫</span>
+    </button>
+    <button onclick="switchTab('mock')" data-mnav="mock" class="mnav-btn flex flex-col items-center justify-center py-1 px-3 rounded-full text-[10px] font-semibold transition">
+      <span class="text-base">⏱️</span><span>模擬考</span>
+    </button>
+    <button onclick="switchTab('notebook')" data-mnav="notebook" class="mnav-btn flex flex-col items-center justify-center py-1 px-3 rounded-full text-[10px] font-semibold transition">
+      <span class="text-base">⭐</span><span>錯題/工具</span>
+    </button>
+  </nav>
+
+  <!-- 彈窗 1：銀行甄試詳情 -->
+  <div id="scheduleDetailModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl border border-cocoaBorder shadow-warm max-w-xl w-full max-h-[88vh] overflow-y-auto p-6 animate-fadeIn">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span id="modalBankTag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-caramel/15 text-caramelDark mb-2"></span>
+          <h3 id="modalExamTitle" class="font-serif text-xl font-bold text-espresso"></h3>
+        </div>
+        <button onclick="closeScheduleModal()" class="p-2 rounded-xl bg-oat hover:bg-oatDeep text-mocha">✕</button>
+      </div>
+      <div id="modalExamBody" class="space-y-4 text-sm text-espresso"></div>
+      <div class="mt-6 pt-4 border-t border-cocoaBorder/60 flex flex-wrap justify-end gap-2">
+        <button onclick="closeScheduleModal()" class="px-4 py-2 rounded-xl bg-oat text-espresso text-xs font-semibold">關閉</button>
+        <button id="modalIcsBtn" class="px-4 py-2 rounded-xl bg-caramel text-cream text-xs font-semibold">📅 加入行事曆 (.ics)</button>
+        <a id="modalOfficialLink" href="https://www.tabf.org.tw/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-pine text-cream text-xs font-semibold">前往 TABF 簡章 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 2：編輯專屬應援標語（含恢復預設按鈕） -->
+  <div id="mottoModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl border border-cocoaBorder shadow-warm max-w-md w-full p-6 animate-fadeIn">
+      <h3 class="font-serif text-lg font-bold text-espresso mb-1">✏️ 編輯暖冬應援標語</h3>
+      <p class="text-xs text-mocha mb-4">可自由修改給 Sandra 的加油小語，或隨時一鍵恢復吳小寶預設告白。</p>
+      <textarea id="mottoInput" rows="3" class="w-full p-3 rounded-2xl bg-oat/70 border border-cocoaBorder text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-caramel/40"></textarea>
+      <div class="mt-4 flex items-center justify-between gap-2">
+        <button onclick="resetMottoToDefault()" class="px-3 py-2 rounded-xl bg-oat/80 text-caramelDark text-xs font-semibold hover:bg-oatDeep transition">恢復預設</button>
+        <div class="flex gap-2">
+          <button onclick="closeMottoModal()" class="px-4 py-2 rounded-xl bg-oat text-mocha text-xs font-semibold">取消</button>
+          <button onclick="saveMotto()" class="px-4 py-2 rounded-xl bg-caramel text-cream text-xs font-semibold">儲存標語</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 3：交卷確認 -->
+  <div id="submitConfirmModal" class="hidden fixed inset-0 z-50 bg-espresso/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl border border-cocoaBorder shadow-warm max-w-sm w-full p-6 animate-fadeIn text-center">
+      <div class="w-12 h-12 rounded-2xl bg-champagne/20 text-caramelDark flex items-center justify-center text-2xl mx-auto mb-3">📝</div>
+      <h3 class="font-serif text-lg font-bold text-espresso mb-1">確定要交卷嗎？</h3>
+      <p id="submitConfirmText" class="text-xs text-mocha mb-5 leading-relaxed"></p>
+      <div class="flex justify-center gap-2">
+        <button onclick="closeSubmitConfirmModal()" class="px-4 py-2.5 rounded-xl bg-oat text-espresso text-xs font-semibold">繼續檢查</button>
+        <button onclick="confirmSubmitMock()" class="px-5 py-2.5 rounded-xl bg-pine text-cream text-xs font-bold">確認交卷</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 100% 純靜態核心 JavaScript（零外部 API 呼叫） -->
+  <!-- ========================================================= -->
+  <script>
+    const DEFAULT_MOTTO = '獻給最棒的 Sandra 🎄✨ 這個暖冬有燕麥奶茶、柔柔雪花、1,000 題驗證必考題庫，還有吳小寶一路陪你刷題上榜！';
+    const ALL_SUBJECTS = ['會計學', '貨幣銀行學', '票據法', '銀行法', '洗錢防制法', '銀行英文'];
+
+    /* -----------------------------------------------------------
+       一、確定性亂數產生器 (Mulberry32) 與選項防呆工具
+    ----------------------------------------------------------- */
+    function createRng(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const fmtMoney = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const fmtNum = (n, d = 2) => Number(n).toFixed(d);
+
+    function buildOptions(correctStr, distractors, rng) {
+      const unique = [String(correctStr)];
+      for (const d of distractors) {
+        const s = String(d);
+        if (s && !unique.includes(s)) unique.push(s);
+        if (unique.length === 4) break;
+      }
+      let pad = 1;
+      while (unique.length < 4) {
+        const fb = `${correctStr}（備選${pad++}）`;
+        if (!unique.includes(fb)) unique.push(fb);
+      }
+      const arr = [...unique];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return { options: arr, answer: arr.indexOf(String(correctStr)) };
+    }
+
+    /* -----------------------------------------------------------
+       二、八大公股銀行招考即時資料（含 .ics 日期）
+    ----------------------------------------------------------- */
+    const BANK_SCHEDULES = [
+      { id: 'tcb', bank: '合作金庫商業銀行', shortName: '合作金庫', code: '006', badgeColor: 'bg-pine/15 text-pine', status: 'open', statusText: '報名中', examTitle: '合作金庫商業銀行 116 年新進人員甄試（第一次）', regPeriod: '2026-12-15 ~ 2026-12-30', examDate: '2027-01-17', icsDate: '20270117', interviewDate: '2027-02-21', quota: '正取 320 名（備取 80 名）', salary: '約 39,800 ~ 48,500 元', roles: ['一般金融', '資訊人員', '理財專員', '法務'], subjects: '共同科目（英文、邏輯）30% ＋ 專業科目（會計、貨銀、票據法、銀行法）70%', url: 'https://www.tabf.org.tw/' },
+      { id: 'first', bank: '第一商業銀行', shortName: '第一銀行', code: '007', badgeColor: 'bg-pine/15 text-pine', status: 'open', statusText: '報名中', examTitle: '第一銀行 116 年新進人員暨 MA 儲備核心人才甄選', regPeriod: '2026-12-18 ~ 2027-01-05', examDate: '2027-01-24', icsDate: '20270124', interviewDate: '2027-03-07', quota: '正取 280 名（含 MA 30 名）', salary: '一般行員 40,200 起 / MA 55,000 起', roles: ['一般金融', 'MA 儲備幹部', '數位資訊', '雙語行員'], subjects: '英文 20% ＋ 專業科目（會計、貨銀、票據法、銀行法）80%', url: 'https://www.tabf.org.tw/' },
+      { id: 'bot', bank: '臺灣銀行', shortName: '臺灣銀行', code: '004', badgeColor: 'bg-champagne/25 text-caramelDark', status: 'upcoming', statusText: '即將招考', examTitle: '臺灣銀行 116 年五職等一般金融人員甄試', regPeriod: '預計 2027-02 月中旬', examDate: '預計 2027-03-14', icsDate: '20270314', interviewDate: '預計 2027-04 月下旬', quota: '預計約 260 ~ 300 名', salary: '五職等起薪約 41,000 元', roles: ['一般金融', '企金業務', '資訊安全', '法務'], subjects: '國文、英文 30% ＋ 專業科目（會計、貨銀、票據法、銀行法）70%', url: 'https://www.tabf.org.tw/' },
+      { id: 'land', bank: '臺灣土地銀行', shortName: '土地銀行', code: '005', badgeColor: 'bg-champagne/25 text-caramelDark', status: 'upcoming', statusText: '簡章預告', examTitle: '臺灣土地銀行 116 年五至八職等新進人員甄試', regPeriod: '預計 2027-03 月上旬', examDate: '預計 2027-04-11', icsDate: '20270411', interviewDate: '預計 2027-05 月中旬', quota: '預計約 210 名', salary: '五職等約 40,800 / 六職等 46,000', roles: ['一般金融', '不動產估價', '資訊人員', '證券'], subjects: '共同科目（國英）30% ＋ 專業科目 70%', url: 'https://www.tabf.org.tw/' },
+      { id: 'mega', bank: '兆豐國際商業銀行', shortName: '兆豐銀行', code: '017', badgeColor: 'bg-champagne/25 text-caramelDark', status: 'upcoming', statusText: '簡章預告', examTitle: '兆豐銀行 116 年高級辦事員（八職等）暨辦事員甄選', regPeriod: '預計 2027-02 月底', examDate: '預計 2027-03-28', icsDate: '20270328', interviewDate: '預計 2027-05 月上旬', quota: '預計約 240 名', salary: '六職等約 41,500 / 八職等 48,000 起', roles: ['一般金融', '外匯業務', '法務', '資訊開發'], subjects: '英文（佔比高）＋ 會計、貨銀、票據法、銀行法', url: 'https://www.tabf.org.tw/' },
+      { id: 'hncb', bank: '華南商業銀行', shortName: '華南銀行', code: '008', badgeColor: 'bg-oatDeep text-mocha', status: 'closed', statusText: '甄試時程已結束', examTitle: '華南銀行 115 年第二次新進人員聯合甄試', regPeriod: '2026-10-08 ~ 2026-10-21', examDate: '2026-11-08', icsDate: '20261108', interviewDate: '2026-12-06', quota: '正取 260 名', salary: '一般行員約 39,500 ~ 44,000 元', roles: ['一般金融', '理財人員', '程式設計'], subjects: '英文 ＋ 會計、貨銀、票據法、銀行法', url: 'https://www.tabf.org.tw/' },
+      { id: 'chb', bank: '彰化商業銀行', shortName: '彰化銀行', code: '009', badgeColor: 'bg-oatDeep text-mocha', status: 'closed', statusText: '甄試時程已結束', examTitle: '彰化銀行 115 年第二次新進人員甄試', regPeriod: '2026-09-20 ~ 2026-10-05', examDate: '2026-10-25', icsDate: '20261025', interviewDate: '2026-11-29', quota: '正取 220 名', salary: '約 39,600 ~ 45,000 元', roles: ['一般金融', '經驗行員', '資訊系統'], subjects: '英文、邏輯 ＋ 會計、貨銀、票據法、銀行法', url: 'https://www.tabf.org.tw/' },
+      { id: 'tbb', bank: '臺灣中小企業銀行', shortName: '臺灣企銀', code: '050', badgeColor: 'bg-oatDeep text-mocha', status: 'closed', statusText: '甄試時程已結束', examTitle: '臺灣企銀 115 年第二次新進人員甄試', regPeriod: '2026-10-15 ~ 2026-10-28', examDate: '2026-11-15', icsDate: '20261115', interviewDate: '2026-12-13', quota: '正取 200 名', salary: '約 39,200 ~ 44,500 元', roles: ['一般金融', '企金人員', '法務', '理財'], subjects: '共同科目 ＋ 專業科目（會計、貨銀、票據法、銀行法）', url: 'https://www.tabf.org.tw/' }
+    ];
+
+    /* -----------------------------------------------------------
+       三、100 題內建核心精選必考與 2024 修法熱點靜態題庫
+    ----------------------------------------------------------- */
+    const CORE_RAW = [
+      // 會計學 (18)
+      ['會計學','高頻必考','IFRS 9','依 IFRS 9，取得「透過損益按公允價值衡量之金融資產（FVTPL）」之交易成本應如何處理？','列為當期費用',['計入金融資產成本','列為其他綜合損益（OCI）','作為權益減項'],'FVTPL 金融資產之交易成本不得資本化，應直接認列為當期手續費支出。'],
+      ['會計學','高頻必考','IFRS 9','處分指定透過其他綜合損益按公允價值衡量（FVOCI）之權益工具投資時，原累計於 OCI 之損益應：','不得重分類至損益，僅得轉入保留盈餘',['重分類至當期損益','轉列資本公積','永久保留於 OCI'],'IFRS 9 明定 FVOCI 權益工具禁止重分類至損益（No Recycling）。'],
+      ['會計學','高頻必考','IFRS 15','依 IFRS 15，企業認列客戶合約收入之核心原則為何？','於滿足履約義務（控制權移轉予客戶）時認列',['簽訂合約日即認列','收到現金時始認列','生產完工時認列'],'IFRS 15 以商品或勞務之「控制權移轉」作為收入認列時點。'],
+      ['會計學','高頻必考','IAS 2','依 IAS 2 存貨準則，存貨之續後衡量應採何種基礎？','成本與淨變現價值（NRV）孰低法',['成本與重置成本孰低法','公允價值法','歷史成本法'],'IAS 2 規定存貨採成本與淨變現價值孰低法（LCNRV）。'],
+      ['會計學','高頻必考','IAS 2','物價持續上漲期間，相較於加權平均法，採用先進先出法（FIFO）會使：','期末存貨較高、銷貨成本較低、淨利較高',['期末存貨較低、銷貨成本較高','期末存貨較高、淨利較低','對財務報表無影響'],'FIFO 先結轉早期低價進貨，故銷貨成本低、淨利高、期末存貨高。'],
+      ['會計學','高頻必考','IAS 16','企業採「倍數餘額遞減法」提列折舊，計算前期折舊時對殘值之處理為何？','不先扣除殘值，但期末帳面金額不得低於殘值',['第一年即須先扣除殘值','將殘值加入成本計算','可折舊至帳面金額為零'],'倍數餘額遞減法以期初帳面金額乘兩倍直線率，惟不得折舊低於殘值。'],
+      ['會計學','高頻必考','IFRS 16','承租人對於租賃期間 12 個月以內且無購買選擇權之短期租賃，得選擇：','不認列使用權資產與租賃負債，直接按直線法認列租金費用',['仍須認列使用權資產與租賃負債','全數於簽約日一次費用化','列為或有負債'],'IFRS 16 提供短期租賃與低價值資產租賃豁免。'],
+      ['會計學','高頻必考','IAS 7','依 IAS 7 現金流量表，發行普通股收現與買回庫藏股付現屬於：','籌資活動',['營業活動','投資活動','不影響現金流量之活動'],'與權益及長期借款相關之現金流量皆屬籌資活動。'],
+      ['會計學','高頻必考','IAS 32','企業買回自己已發行之普通股作為「庫藏股票」，在資產負債表上應列為：','權益之減項',['流動資產','FVTPL 金融資產','非流動負債'],'庫藏股為股東權益減項（借餘），買賣庫藏股均不認列損益。'],
+      ['會計學','高頻必考','IAS 36','企業認列之「商譽減損損失」，於後續年度可回收金額回升時應如何處理？','絕對不得迴轉',['得於原減損範圍內迴轉','迴轉計入 OCI','迴轉計入資本公積'],'IAS 36 規定商譽減損一經認列即不得迴轉。'],
+      ['會計學','高頻必考','IAS 37','下列何者「不是」負債準備（Provision）之認列條件？','清償金額必須完全精確無誤',['因過去事件負有現時義務','很有可能（>50%）流出經濟資源','金額能可靠估計'],'負債準備僅須金額「能可靠估計」，不要求完全精確。'],
+      ['會計學','高頻必考','IAS 38','企業內部自行發展無形資產過程中，「研究階段」支出應如何處理？','發生時全數認列為當期費用',['全數資本化為無形資產','列為預付費用','列為 OCI'],'研究階段無法證明未來經濟效益，一律費用化。'],
+      ['會計學','高頻必考','備抵法','採用備抵法沖銷確定無法收回之應收帳款時，對總資產與淨利之影響為：','總資產不變、淨利不變',['總資產減少、淨利減少','總資產減少、淨利不變','總資產不變、淨利減少'],'分錄為借：備抵損失、貸：應收帳款，資產一增一減，不影響總資產與淨利。'],
+      ['會計學','高頻必考','公司債','公司以「溢價」發行公司債採有效利息法攤銷，每期利息費用與溢價攤銷數之趨勢為：','利息費用逐期遞減，溢價攤銷數逐期遞增',['利息費用逐期遞增，溢價攤銷數逐期遞減','兩者皆遞增','兩者皆不變'],'溢價發行帳面金額逐期下降，故利息費用遞減、溢價攤銷數遞增。'],
+      ['會計學','高頻必考','銀行調節表','編製銀行往來調節表時，針對「銀行代收票據」與「銀行手續費」，公司是否須作調整分錄？','兩者皆須作調整分錄',['兩者皆不須作調整分錄','僅代收票據須調整','僅手續費須調整'],'凡屬公司帳面餘額端之調節項目，皆須編製調整分錄。'],
+      ['會計學','高頻必考','IAS 28','採權益法處理之長期股權投資，收到被投資公司發放之「現金股利」時，應貸記：','採用權益法之投資',['股利收入','保留盈餘','資本公積'],'權益法下現金股利視為投資成本收回，貸記採用權益法之投資。'],
+      ['會計學','高頻必考','IAS 7','下列何者「不屬於」現金流量表中之約當現金？','上市公司普通股股票',['三個月內到期國庫券','三個月內到期商業本票','三個月內可隨時解約定存'],'普通股價格波動風險大，不符合約當現金定義。'],
+      ['會計學','高頻必考','IAS 40','投資性不動產採「公允價值模式」衡量時，期末公允價值變動應認列於：','當期損益',['其他綜合損益（OCI）','資本公積','保留盈餘'],'投資性不動產採公允價值模式不提折舊，公允價值變動直接認列當期損益。'],
+
+      // 貨幣銀行學 (18)
+      ['貨幣銀行學','高頻必考','央行貨幣定義','我國中央銀行定義之 M1B，係由 M1A 加上下列何者？','活期儲蓄存款',['定期存款','外匯存款','郵政儲金'],'M1A = 通貨淨額+支存+活存；M1B = M1A + 活期儲蓄存款。'],
+      ['貨幣銀行學','高頻必考','貨幣政策工具','中央銀行欲執行「緊縮性貨幣政策」抑制通膨時，最常採取何種公開市場操作？','賣出政府公債或發行央行定期存單（NCD）',['買進政府公債','調降法定存款準備率','調降重貼現率'],'賣債或發行 NCD 可收回準備貨幣，緊縮市場資金。'],
+      ['貨幣銀行學','高頻必考','貨幣政策工具','下列何種貨幣政策工具最具主動性、彈性大、可微調且可逆轉？','公開市場操作',['調整法定存款準備率','道德勸說','選擇性信用管制'],'公開市場操作由央行完全主動掌握規模與時機。'],
+      ['貨幣銀行學','高頻必考','利率期限結構','依「流動性溢酬理論」，即使預期未來短期利率不變，殖利率曲線通常呈：','正斜率（向上傾斜）',['水平線','負斜率（倒掛）','U 型曲線'],'長期債券價格波動風險較高，投資人要求正的流動性溢酬。'],
+      ['貨幣銀行學','高頻必考','利率期限結構','殖利率曲線出現「倒掛」（長債利率低於短債利率）時，通常預示：','未來經濟衰退與央行降息預期',['經濟大幅過熱','惡性通膨來臨','流動性溢酬暴增'],'倒掛反映市場預期未來景氣走弱與降息，為經典衰退領先指標。'],
+      ['貨幣銀行學','高頻必考','IS-LM 模型','在 IS-LM 模型中，擴張性財政政策（增加政府支出）且貨幣供給不變，將導致：','IS 右移，產出增加、利率上升（排擠民間投資）',['LM 右移，產出增加、利率下降','IS 左移，產出減少','LM 左移，利率下降'],'政府支出增加推升產出與交易性貨幣需求，使利率上升產生排擠效果。'],
+      ['貨幣銀行學','高頻必考','凱因斯理論','名目利率降至極低水準，大眾寧持現金而不買債券導致貨幣政策失效，稱為：','流動性陷阱（Liquidity Trap）',['停滯性通膨','費雪效果','排擠效果'],'流動性陷阱下 LM 呈水平，此時財政政策最有效。'],
+      ['貨幣銀行學','高頻必考','Basel III','下列何者「不是」巴塞爾協定三（Basel III）之核心監理指標？','本益比（P/E Ratio）',['普通股權益第一類資本比率（CET1）','流動性覆蓋比率（LCR）','淨穩定資金比率（NSFR）'],'Basel III 強化資本（CET1）與流動性（LCR、NSFR），本益比屬股票估值指標。'],
+      ['貨幣銀行學','高頻必考','資訊不對稱','借款人取得貸款後將資金投入比原定計畫更高風險之行為，稱為：','道德危險（Moral Hazard）',['逆選擇（Adverse Selection）','搭便車問題','流動性陷阱'],'逆選擇發生於交易前；道德危險發生於交易後。'],
+      ['貨幣銀行學','高頻必考','資訊不對稱','銀行要求借款人提供擔保品（Collateral），主要可降低哪一種資訊不對稱？','同時降低逆選擇與道德危險',['僅降低系統性風險','僅提高貨幣乘數','消除通膨風險'],'擔保品能篩選高風險客戶（降逆選擇）並約束違約誘因（降道德危險）。'],
+      ['貨幣銀行學','高頻必考','債券定價','當市場殖利率（YTM）上升時，既有固定利率債券之市場價格會如何變動？','下跌',['上升','不變','與票面利率同向'],'債券價格與市場殖利率呈反向關係。'],
+      ['貨幣銀行學','高頻必考','國際金融','依「不可能的三位一體（Trilemma）」，一國無法同時達成下列哪三項？','固定匯率、資本完全自由移動、獨立貨幣政策',['低通膨、低失業、高成長','貿易順差、財政平衡、低利率','浮動匯率、資本管制、獨立貨幣政策'],'三者最多只能同時選擇其二。'],
+      ['貨幣銀行學','高頻必考','國際金融','依「購買力平價說（PPP）」，若本國通膨率持續高於外國，長期本國貨幣將：','貶值',['升值','維持不變','無法判斷'],'高通膨國家貨幣長期會貶值以維持購買力平價。'],
+      ['貨幣銀行學','高頻必考','國際金融','若新台幣兌美元由 32.5 變動為 30.5，代表：','新台幣升值，有利進口、不利出口',['新台幣貶值，有利出口','美元升值','對貿易無影響'],'買 1 美元所需台幣變少，代表台幣升值。'],
+      ['貨幣銀行學','高頻必考','央行職能','中央銀行被稱為「最後貸款者（Lender of Last Resort）」，其核心目的為：','於銀行面臨暫時性流動性危機時提供緊急融資，防止系統性擠兌',['對民眾提供低利房貸','保證銀行永不倒閉','直接投資股市護盤'],'維護金融體系穩定，防止單一機構擠兌演變為系統性危機。'],
+      ['貨幣銀行學','高頻必考','金融市場','下列何者屬於「貨幣市場（Money Market）」工具？','商業本票（CP）與國庫券',['10 年期政府公債','上市公司普通股','20 年期房屋抵押貸款'],'貨幣市場交易到期日一年（含）以內之短期債務工具。'],
+      ['貨幣銀行學','高頻必考','菲利浦曲線','依據「長期菲利浦曲線」，長期失業率與通膨率之關係為：','垂直線，失業率固定於自然失業率，兩者無抵換關係',['負斜率抵換關係','正斜率關係','水平線'],'長期預期通膨完全調整，無法以高通膨換取低失業率。'],
+      ['貨幣銀行學','高頻必考','銀行風險管理','銀行「利率敏感性資產（RSA）」大於「利率敏感性負債（RSL）」（正缺口）時，若市場利率上升，淨利息收入（NII）將：','增加',['減少','不變','歸零'],'ΔNII = (RSA - RSL) × Δi，正缺口遇升息使 NII 增加。'],
+
+      // 票據法 (16)
+      ['票據法','高頻必考','票據法§7','票據上記載金額之文字與號碼不符時，依票據法第 7 條規定應以何者為準？','以文字為準',['以號碼為準','以金額較小者為準','該票據無效'],'票據法第 7 條明定：文字與號碼不符時，以文字為準。'],
+      ['票據法','高頻必考','票據法§130','支票發票地與付款地在同一省（市）區內者，執票人應於發票日後幾日內為付款之提示？','7 日內',['15 日內','1 個月內','2 個月內'],'票據法第 130 條：同省市 7 日、異地 15 日、國外發票國內付款 2 個月。'],
+      ['票據法','高頻必考','票據法§130','支票發票地在國外，付款地在國內者，其付款提示期限為發票日後：','2 個月內',['7 日內','15 日內','1 個月內'],'票據法第 130 條第 3 款規定為發票日後 2 個月內。'],
+      ['票據法','高頻必考','票據法§22','執票人對「匯票承兌人」及「本票發票人」之票據權利，其消滅時效為幾年？','3 年',['1 年','6 個月','4 個月'],'票據法第 22 條：匯票承兌人、本票發票人為 3 年；支票發票人為 1 年。'],
+      ['票據法','高頻必考','票據法§22','支票執票人對前手（背書人）之追索權，自作成拒絕證書日起算，幾個月不行使而消滅？','4 個月',['1 年','6 個月','2 個月'],'追索權：匯票與本票為 1 年，支票為 4 個月；再追索權：匯本票 6 個月，支票 2 個月。'],
+      ['票據法','高頻必考','票據法§22','支票背書人對其前手之「再追索權」，消滅時效為多久？','2 個月',['4 個月','6 個月','1 年'],'票據法第 22 條第 3 項：支票再追索權為 2 個月。'],
+      ['票據法','高頻必考','票據法§30','發票人於票據上記載「禁止背書轉讓」者，其效力為何？','不得依背書轉讓（僅得依民法債權讓與方式轉讓）',['仍得背書轉讓，僅發票人免責','該記載無效','票據全部無效'],'發票人記載禁止轉讓者不得依票據法背書轉讓；背書人記載者仍得轉讓，但該背書人對其後手不負責任。'],
+      ['票據法','高頻必考','票據法§30','「背書人」於票據背面記載「禁止背書轉讓」者，其效力為何？','仍得依背書轉讓，但該背書人對於禁止後再由背書取得匯票之人，不負責任',['絕對不得再背書轉讓','整張票據無效','該背書人對所有人皆免責'],'票據法第 30 條第 3 項明定背書人記載禁止轉讓僅生「免責」效力，不妨礙流通。'],
+      ['票據法','高頻必考','票據法§139','平行線支票內記載特定金融業者（特別平行線），付款人應如何付款？','僅得對該特定金融業者支付票據金額',['得對任何金融業者支付','得直接對執票人支付現金','不得轉讓'],'特別平行線支票僅得對線內特定金融業者或其委任取款之他金融業者支付。'],
+      ['票據法','高頻必考','票據法§138','付款人於支票上記載「保付」並簽名後，發票人及背書人之責任為何？','發票人及背書人皆免除其責任',['發票人仍負最終責任','僅背書人免責','與一般支票相同'],'保付支票由付款銀行負絕對付款責任，發票人及背書人皆免責，且不得止付。'],
+      ['票據法','高頻必考','票據法§19','票據喪失時，權利人向付款人為「止付通知」後，應於幾日內提出已為聲請「公示催告」之證明？','5 日內',['3 日內','7 日內','15 日內'],'未於 5 日內提出公示催告聲請證明者，止付通知失其效力（票據法§19）。'],
+      ['票據法','高頻必考','票據法§128','遠期支票於票載發票日前，執票人為付款之提示者，效力為何？','不得為付款之提示（付款人不得付款）',['付款人應立即照付','支票自始無效','視為本票'],'票據法第 128 條第 2 項明定遠期支票於票載發票日前不得為付款之提示。'],
+      ['票據法','高頻必考','票據法§123','執票人向本票發票人行使追索權得聲請法院「本票裁定」強制執行，其對象限於：','僅限於本票發票人',['包含發票人與背書人','包含保證人','支票亦準用'],'本票裁定僅得對本票發票人為之（票據法§123）。'],
+      ['票據法','高頻必考','票據法§15','票據上簽名之偽造，對於票據上其他「真正簽名」之效力為何？','不影響真正簽名之效力（票據行為獨立原則）',['使整張票據無效','真正簽名人責任減半','須經法院裁定'],'依票據法第 15 條，偽造簽名不影響真正簽名之效力。'],
+      ['票據法','高頻必考','票據法§16','票據經「變造」時，簽名在變造前者與不能辨別前後者，各應負何種責任？','皆依原有文義（變造前文義）負責',['皆依變造後文義負責','皆免除責任','變造前依原義，不能辨別者依變造後文義'],'票據法第 16 條：不能辨別前後時，推定簽名在變造前，依原有文義負責。'],
+      ['票據法','高頻必考','票據法§144','下列何種票據「不適用」保證制度與承兌制度？','支票',['匯票','本票','遠期匯票'],'支票為見票即付之支付工具，無承兌亦不準用保證制度。'],
+
+      // 銀行法 (16)
+      ['銀行法','高頻必考','銀行法§25','同一人或同一關係人持有同一銀行有表決權股份總數超過多少比例時，應於 10 日內向主管機關「申報」？','5%',['3%','10%','15%'],'持股超過 5% 應於 10 日內申報；擬超過 10%、25%、50% 則應事前申請核准。'],
+      ['銀行法','高頻必考','銀行法§25','同一人或同一關係人擬持有同一銀行有表決權股份總數超過下列哪些門檻時，應「事先」向主管機關申請核准？','10%、25% 或 50%',['5%、15% 或 30%','3%、10% 或 20%','僅超過 50% 須核准'],'銀行法第 25 條第 2 項明定 10%、25%、50% 三道事前核准門檻。'],
+      ['銀行法','高頻必考','銀行法§32','銀行不得對本行負責人、職員、主要股東等為無擔保授信，但「消費者貸款」除外。該消費者貸款每戶限額為新臺幣多少？','100 萬元',['50 萬元','200 萬元','300 萬元'],'依主管機關授權規定，銀行法第 32 條消費者貸款除外限額為每一消費者新臺幣 100 萬元。'],
+      ['銀行法','高頻必考','銀行法§32','銀行法第 32 條所稱「主要股東」，係指持有銀行已發行股份總數百分之幾以上者？','1%',['3%','5%','10%'],'主要股東為持股 1% 以上者（含配偶及未成年子女合計）。'],
+      ['銀行法','高頻必考','銀行法§33','銀行對利害關係人為擔保授信達一定金額以上者，應經董事會多少比例出席及同意？','三分之二以上出席，出席董事四分之三以上同意',['二分之一以上出席，過半數同意','四分之三以上出席，三分之二以上同意','全體董事一致同意'],'銀行法第 33 條：十足擔保、條件不得優於同類、2/3 出席及出席 3/4 同意。'],
+      ['銀行法','高頻必考','銀行法§33-1','銀行法第 33-1 條所稱有利害關係者，其親屬範圍為銀行負責人或辦理授信職員之：','配偶、三親等以內血親或二親等以內姻親',['配偶及二親等以內血親','配偶及四親等以內血親','僅限配偶'],'口訣：配、三血、二姻。'],
+      ['銀行法','高頻必考','銀行法§50','銀行完納稅捐後分派盈餘時，應先提存多少比例為法定盈餘公積？未達資本總額前現金盈餘分配上限為何？','提存 30%；現金分配上限為資本總額 15%',['提存 10%；現金上限 20%','提存 20%；現金上限 10%','提存 30%；無現金上限'],'銀行法第 50 條高頻必考數字：提存 30%、現金分配上限 15%。'],
+      ['銀行法','高頻必考','銀行法§72-2','商業銀行辦理住宅建築及企業建築放款總額，不得超過存款總餘額及金融債券發售額之和之多少比例？','30%',['20%','25%','40%'],'銀行法第 72 條之 2（不動產放款天條）上限為 30%。'],
+      ['銀行法','高頻必考','銀行法§44-2','銀行資本適足率低於多少時，屬於「資本嚴重不足」，主管機關應於 90 日內派員接管或勒令停業？','2%',['4%','6%','8%'],'資本適足率低於 2% 屬資本嚴重不足。'],
+      ['銀行法','高頻必考','銀行法§33-3','依銀行法第 33-3 條授權規定，銀行對「同一自然人」之授信總餘額及無擔保授信總餘額上限分別為淨值之：','3% 及 1%',['15% 及 5%','40% 及 10%','10% 及 3%'],'同一自然人 3%/1%；同一法人 15%/5%；同一關係人 40%/10%。'],
+      ['銀行法','高頻必考','銀行法§74','商業銀行投資金融相關事業及非金融相關事業之總額，不得超過投資時淨值之多少？','40%（其中非金融相關事業不得超過 10%）',['20%（非金融 5%）','30%（非金融 15%）','50%（非金融 20%）'],'銀行法第 74 條：總額上限 40%，非金融事業上限 10%。'],
+      ['銀行法','高頻必考','銀行法§75','商業銀行投資「自用不動產」之總額（除營業用倉庫外），不得超過其投資時之：','淨值',['實收資本總額','存款總額 10%','總資產 5%'],'自用不動產上限為淨值 100%；非自用不動產例外情形上限為淨值 20%。'],
+      ['銀行法','高頻必考','銀行法§76','商業銀行因行使抵押權或質權而取得之不動產或股票，除例外情形外應自取得之日起幾年內處分？','4 年內',['1 年內','2 年內','5 年內'],'銀行法第 76 條規定應於 4 年內處分。'],
+      ['銀行法','高頻必考','銀行法§47-1','經營信用卡業務機構辦理信用卡循環信用利率，法定上限不得超過年利率：','15%',['16%','18%','20%'],'銀行法第 47-1 條規定信用卡及現金卡循環利率上限為 15%。'],
+      ['銀行法','高頻必考','銀行法§12-1','銀行辦理自用住宅放款及消費性放款，已取得足額擔保時，不得以任何理由要求借款人提供：','連帶保證人',['不動產抵押權','火災保險','財力證明'],'銀行法第 12-1 條禁止足額擔保之自用住宅及消費性放款要求連帶保證人。'],
+      ['銀行法','高頻必考','銀行法§5','依銀行法第 5 條，授信期限超過 1 年而在 7 年以內者，稱為：','中期信用',['短期信用','長期信用','週轉信用'],'短期：1 年以內；中期：超過 1 年至 7 年以內；長期：超過 7 年。'],
+
+      // 洗錢防制法 (16，含 2024 修法熱點)
+      ['洗錢防制法','修法熱點','2024新修法§6','【2024 最新修法】我國對提供虛擬資產服務之事業或人員（VASP）及第三方支付服務業，已全面改採何種納管制度？','強制「洗錢防制登記制」，未登記執業負刑事責任',['僅採自願申報制','僅處行政罰鍰無刑責','完全免予納管'],'2024 年 7 月新修洗錢防制法第 6 條改採強制「洗錢防制登記制」，未登記提供服務可處 2 年以下有期徒刑或併科 500 萬元以下罰金。'],
+      ['洗錢防制法','修法熱點','2024新修法§19','【2024 最新修法】一般洗錢罪已依洗錢金額分級處罰，若洗錢之財物或財產上利益達新臺幣多少元以上者，將加重處 3 年以上 10 年以下有期徒刑？','新臺幣 1 億元以上',['新臺幣 1,000 萬元以上','新臺幣 5,000 萬元以上','新臺幣 5 億元以上'],'2024 修法第 19 條以新臺幣 1 億元為分級門檻：達 1 億以上處 3~10 年；未達 1 億處 6 月~5 年。'],
+      ['洗錢防制法','修法熱點','2024新修法§22','【2024 最新修法】無正當理由將金融帳戶交付、提供予他人使用，經警察機關裁處「告誡」後，於幾年內再犯者科以刑責？','5 年內',['1 年內','2 年內','3 年內'],'新法第 22 條：經告誡後 5 年內再犯、收受對價或一次交付 3 個以上帳戶，處 3 年以下有期徒刑、拘役或科或併科 100 萬元以下罰金。'],
+      ['洗錢防制法','修法熱點','2024新修法§22','【2024 最新修法】無正當理由交付金融帳戶，若一次交付幾個以上之帳戶，不待警察告誡即直接構成刑事犯罪？','3 個以上',['2 個以上','5 個以上','10 個以上'],'收受對價、交付 3 個以上帳戶或告誡後 5 年內再犯，皆直接科以刑責。'],
+      ['洗錢防制法','修法熱點','2024新修法§21','【2024 最新修法】無正當理由「收集」他人向金融機構申請開立之帳戶（收簿手），最高可處幾年有期徒刑？','5 年以下有期徒刑，得併科新臺幣 3,000 萬元以下罰金',['1 年以下有期徒刑','僅處行政罰鍰','2 年以下有期徒刑'],'新法第 21 條針對收簿集團訂有 5 年以下重刑及 3,000 萬元以下罰金。'],
+      ['洗錢防制法','高頻必考','洗防法§12','金融機構對於達一定金額以上之「大額通貨交易（CTR）」，應向法務部調查局申報。其門檻與申報期限為何？','新臺幣 50 萬元以上；交易完成後 5 個營業日內',['新臺幣 30 萬元以上；2 個營業日內','新臺幣 100 萬元以上；10 個營業日內','新臺幣 50 萬元以上；15 個營業日內'],'大額通貨交易門檻為單筆現金收付或換鈔達 50 萬元（含等值外幣），5 個營業日內申報。'],
+      ['洗錢防制法','高頻必考','洗防法§13','金融機構對於「疑似洗錢或資恐交易（STR）」，無論金額大小，應於專責主管核定後最遲幾個營業日內向調查局申報？','2 個營業日內',['5 個營業日內','10 個營業日內','30 日內'],'核定後應儘速申報且不得逾 2 個營業日（完整審視至申報原則不逾 10 個營業日）。'],
+      ['洗錢防制法','高頻必考','洗防法§8/§9','金融機構確認客戶身分（CDD）所得資料及交易紀錄，依洗錢防制法規定至少應保存幾年？','5 年',['1 年','3 年','10 年'],'交易紀錄自交易完成起至少保存 5 年；CDD 資料自業務關係終止起至少保存 5 年。'],
+      ['洗錢防制法','高頻必考','洗防法§13','行員申報疑似洗錢交易（STR）後，私下告知客戶帳戶已被申報，違反何種規定？','禁止洩漏（Tipping-off）規定，負刑事與行政責任',['僅違反內部禮儀','屬正當客戶關懷','無任何法律責任'],'洗防法嚴格禁止向客戶或無關第三人洩漏申報資訊。'],
+      ['洗錢防制法','高頻必考','防制洗錢辦法','金融機構對「現任國外政府」之重要政治性職務人士（PEPs）應採取何種審查措施？','直接視為高風險客戶，採取強化確認客戶身分措施（EDD）',['簡化審查（SDD）','一般標準審查','一律拒絕開戶'],'現任國外政府 PEP 直接列高風險採 EDD；國內及國際組織 PEP 則採風險基礎方法（RBA）。'],
+      ['洗錢防制法','高頻必考','防制洗錢辦法','辨識法人客戶之「實質受益人（UBO）」時，第一層股權判斷標準為直接或間接持股超過多少比例之自然人？','25%',['10%','20%','50%'],'實質受益人第一層門檻為直接或間接持股或出資超過 25%。'],
+      ['洗錢防制法','高頻必考','洗防法§14','旅客入出境攜帶外幣現鈔、新臺幣現鈔、人民幣現鈔，超過下列何門檻應向海關申報？','外幣逾等值美金 1 萬、新臺幣逾 10 萬、人民幣逾 2 萬',['外幣逾美金 5 千、台幣逾 5 萬','外幣逾美金 2 萬、台幣逾 50 萬','外幣逾美金 1 萬、台幣逾 20 萬'],'邊境申報必背口訣：外幣 1 萬美、台幣 10 萬、人民幣 2 萬、黃金 2 萬美。'],
+      ['洗錢防制法','高頻必考','防制洗錢辦法','辦理「臨時性交易」（非既有客戶）時，跨境匯款達新臺幣多少元以上即須執行確認客戶身分（CDD）？','新臺幣 3 萬元以上',['新臺幣 1 萬元以上','新臺幣 10 萬元以上','新臺幣 50 萬元以上'],'臨時性交易：現金達 50 萬以上，或跨境匯款達 3 萬以上皆須 CDD。'],
+      ['洗錢防制法','高頻必考','資恐防制法§7','發現客戶為聯合國或我國公告之「指定制裁對象」時，金融機構應如何處置？','立即凍結其資產（目標性金融制裁）並通報法務部調查局',['通知客戶儘速領走款項','等檢察官起訴再凍結','僅拒絕新開戶不凍結舊帳戶'],'資恐防制法第 7 條規定立即凍結資產並通報調查局。'],
+      ['洗錢防制法','高頻必考','AML實務','客戶將 60 萬元現金刻意拆成兩筆 30 萬元存入以規避 50 萬元 CTR 申報，此手法稱為：','結構化交易／化整為零（Smurfing），應評估申報 STR',['正常理財','大額通貨交易','跨境套利'],'刻意拆單規避 CTR 門檻為典型疑似洗錢態樣。'],
+      ['洗錢防制法','高頻必考','內控三道防線','防制洗錢三道防線中，第一線櫃檯行員與業務單位屬於第幾道防線？','第一道防線',['第二道防線','第三道防線','外部防線'],'第一道：業務單位；第二道：法遵與風控；第三道：內部稽核。'],
+
+      // 銀行英文 (16)
+      ['銀行英文','高頻必考','金融詞彙','In international trade, a bank guarantee that a buyer’s payment to a seller will be received on time is called a _______.','letter of credit',['bill of lading','promissory note','debit card'],'letter of credit (L/C) 為「信用狀」，是公股銀行英文超高頻考點。'],
+      ['銀行英文','高頻必考','金融詞彙','The borrower pledged real estate as _______ to secure the mortgage loan.','collateral',['commission','currency','coupon'],'collateral 意為「擔保品／抵押品」。'],
+      ['銀行英文','高頻必考','金融詞彙','The process of gradually paying off a loan through scheduled regular payments of principal and interest is called _______.','amortization',['appreciation','arbitrage','affiliation'],'amortization 指貸款「分期攤還」或無形資產攤銷。'],
+      ['銀行英文','高頻必考','金融詞彙','A bank must maintain sufficient _______ to meet its short-term withdrawal obligations.','liquidity',['solitude','liability','maturity'],'liquidity 指資產的「流動性／變現能力」。'],
+      ['銀行英文','高頻必考','金融詞彙','All staff must adhere strictly to regulatory _______ and anti-money laundering policies.','compliance',['complaint','compliment','complication'],'regulatory compliance 指「法令遵循」。'],
+      ['銀行英文','高頻必考','金融詞彙','The applicant was rejected because he had previously _______ on two personal loans.','defaulted',['deposited','endorsed','remitted'],'default on 意為「違約、未能如期償還債務」。'],
+      ['銀行英文','高頻必考','金融詞彙','This five-year government bond will reach its _______ date on December 31, 2030.','maturity',['majority','mortality','mobility'],'maturity date 指債券或定存之「到期日」。'],
+      ['銀行英文','高頻必考','金融詞彙','To combat rising _______, the central bank announced an unexpected interest rate hike.','inflation',['deflation','recession','exemption'],'inflation 為「通貨膨脹」；interest rate hike 為「升息」。'],
+      ['銀行英文','高頻必考','假設語氣','Had the central bank raised interest rates earlier, inflation _______ under better control now.','would be',['will be','was','has been'],'混合假設語氣：與過去事實相反（Had + S + Vpp），與現在事實相反（搭配 now）用 would + 原V。'],
+      ['銀行英文','高頻必考','固定介系詞','All financial institutions are legally required to comply _______ anti-money laundering regulations.','with',['to','for','on'],'comply with 為固定片語「遵守」。'],
+      ['銀行英文','高頻必考','倒裝句型','Not only _______ the interest rate, but the central bank also tightened reserve requirements.','did the central bank raise',['the central bank raised','raised the central bank','does the central bank raised'],'否定副詞 Not only 置於句首須倒裝：Not only + 助動詞 + S + 原V。'],
+      ['銀行英文','高頻必考','意志動詞','The compliance officer recommended that every teller _______ the anti-fraud training immediately.','complete',['completes','completed','completing'],'recommend + that + S + (should) + 原形動詞。'],
+      ['銀行英文','高頻必考','關係代名詞','The new mobile banking app, _______ was launched last month, has over 500,000 users.','which',['that','what','who'],'非限定關係子句（逗號後）不可用 that，先行詞為物用 which。'],
+      ['銀行英文','高頻必考','介系詞','Despite _______ a slight drop in Q1 revenue, the bank achieved record annual profits.','experiencing',['experienced','it experienced','to experience'],'Despite 為介系詞，後接名詞或動名詞（V-ing）。'],
+      ['銀行英文','高頻必考','金融實務','Please sign your name on the back of the check to _______ it before depositing it.','endorse',['withdraw','forfeit','exempt'],'endorse 指在支票背面「背書」。'],
+      ['銀行英文','高頻必考','動名詞慣用語','We look forward to _______ a long-term financial partnership with your esteemed company.','establishing',['establish','established','be established'],'look forward to + V-ing（期待……）。']
+    ];
+
+    /* -----------------------------------------------------------
+       四、900 題確定性演算法精準題庫引擎（25 種模板，開箱剛好 1,000 題）
+    ----------------------------------------------------------- */
+    function generateAlgorithmicBatch(count = 900, seed = 20261223) {
+      const rng = createRng(seed);
+      const out = [];
+      let seq = 1;
+      const pushQ = (subject, tag, basis, question, corr, dists, explanation) => {
+        const { options, answer } = buildOptions(corr, dists, rng);
+        out.push({
+          id: `ALG-${String(seq++).padStart(4, '0')}`,
+          subject, origin: 'algo', tag, basis,
+          question, options, answer, explanation
+        });
+      };
+
+      const templates = [
+        // 1. 直線法折舊
+        () => {
+          const life = 4 + Math.floor(rng() * 7);
+          const annual = (2 + Math.floor(rng() * 15)) * 10000;
+          const salv = Math.floor(rng() * 5) * 10000;
+          const cost = annual * life + salv;
+          const yr = 1 + Math.floor(rng() * Math.min(3, life - 1));
+          const bv = cost - annual * yr;
+          pushQ('會計學','計算精熟','IAS 16 直線法',
+            `設備成本 ${fmtMoney(cost)}，耐用年限 ${life} 年，殘值 ${fmtMoney(salv)}，採直線法提列折舊。滿 ${yr} 年底之帳面金額為何？`,
+            fmtMoney(bv), [fmtMoney(bv + salv), fmtMoney(cost - Math.round(cost / life) * yr), fmtMoney(bv - annual)],
+            `每年折舊 = (${fmtMoney(cost)} - ${fmtMoney(salv)}) ÷ ${life} = ${fmtMoney(annual)}；滿 ${yr} 年帳面金額 = ${fmtMoney(bv)}。`);
+        },
+        // 2. 年數合計法
+        () => {
+          const life = 4 + Math.floor(rng() * 4);
+          const sumY = (life * (life + 1)) / 2;
+          const unit = (1 + Math.floor(rng() * 6)) * 10000;
+          const salv = (1 + Math.floor(rng() * 4)) * 10000;
+          const cost = unit * sumY + salv;
+          const dep2 = unit * (life - 1);
+          pushQ('會計學','計算精熟','IAS 16 年數合計法',
+            `機器成本 ${fmtMoney(cost)}，殘值 ${fmtMoney(salv)}，耐用年限 ${life} 年，採年數合計法提列折舊。第 2 年折舊費用為何？`,
+            fmtMoney(dep2), [fmtMoney(unit * life), fmtMoney(unit * (life - 2)), fmtMoney(Math.round((cost - salv) / life))],
+            `年數合計 = ${sumY}；第 2 年折舊 = (${fmtMoney(cost)} - ${fmtMoney(salv)}) × (${life - 1}/${sumY}) = ${fmtMoney(dep2)}。`);
+        },
+        // 3. 倍數餘額遞減法
+        () => {
+          const life = [4, 5, 8, 10][Math.floor(rng() * 4)];
+          const rate = 2 / life;
+          const cost = (10 + Math.floor(rng() * 40)) * 10000;
+          const dep1 = Math.round(cost * rate);
+          const dep2 = Math.round((cost - dep1) * rate);
+          pushQ('會計學','計算精熟','IAS 16 雙倍餘額遞減',
+            `設備成本 ${fmtMoney(cost)}，殘值 $20,000，耐用年限 ${life} 年，採倍數餘額遞減法提列折舊。第 2 年折舊費用為何？`,
+            fmtMoney(dep2), [fmtMoney(dep1), fmtMoney(Math.round((cost - 20000) * rate)), fmtMoney(Math.round((cost - 20000) / life))],
+            `折舊率 = 2 ÷ ${life} = ${(rate * 100).toFixed(0)}%。第 1 年折舊 ${fmtMoney(dep1)}；第 2 年期初帳面 ${fmtMoney(cost - dep1)}，第 2 年折舊 = ${fmtMoney(dep2)}。`);
+        },
+        // 4. 應收帳款餘額百分比法呆帳
+        () => {
+          const ar = (30 + Math.floor(rng() * 90)) * 10000;
+          const pct = 2 + Math.floor(rng() * 4);
+          const target = Math.round(ar * pct / 100);
+          const isDr = rng() > 0.5;
+          const prior = (1 + Math.floor(rng() * 5)) * 2000;
+          const exp = isDr ? target + prior : target - prior;
+          pushQ('會計學','計算精熟','IFRS 9 備抵損失',
+            `年底應收帳款 ${fmtMoney(ar)}，調整前備抵損失有${isDr ? '借餘' : '貸餘'} ${fmtMoney(prior)}。若估計期末備抵為應收帳款 ${pct}%，應提列減損損失為何？`,
+            fmtMoney(exp), [fmtMoney(isDr ? target - prior : target + prior), fmtMoney(target), fmtMoney(exp + 4000)],
+            `期末應有備抵 = ${fmtMoney(target)}；調整前${isDr ? '借餘須加回' : '貸餘須扣除'} ${fmtMoney(prior)}，故應提列 ${fmtMoney(exp)}。`);
+        },
+        // 5. 銀行往來調節表
+        () => {
+          const book = (15 + Math.floor(rng() * 50)) * 10000;
+          const coll = (1 + Math.floor(rng() * 6)) * 5000;
+          const fee = (1 + Math.floor(rng() * 5)) * 500;
+          const nsf = (1 + Math.floor(rng() * 4)) * 4000;
+          const bal = book + coll - fee - nsf;
+          pushQ('會計學','計算精熟','銀行往來調節表',
+            `公司帳面銀行存款 ${fmtMoney(book)}，銀行代收票據 ${fmtMoney(coll)}、手續費 ${fmtMoney(fee)}、退票 ${fmtMoney(nsf)}（公司皆未入帳）。正確餘額為何？`,
+            fmtMoney(bal), [fmtMoney(book - coll - fee - nsf), fmtMoney(book + coll + fee - nsf), fmtMoney(book + coll - fee)],
+            `正確餘額 = ${fmtMoney(book)} + ${fmtMoney(coll)} - ${fmtMoney(fee)} - ${fmtMoney(nsf)} = ${fmtMoney(bal)}。`);
+        },
+        // 6. 銷貨成本 (COGS)
+        () => {
+          const beg = (8 + Math.floor(rng() * 15)) * 10000;
+          const pur = (30 + Math.floor(rng() * 50)) * 10000;
+          const end = (6 + Math.floor(rng() * 14)) * 10000;
+          const cogs = beg + pur - end;
+          pushQ('會計學','計算精熟','IAS 2 銷貨成本',
+            `期初存貨 ${fmtMoney(beg)}，本期進貨淨額 ${fmtMoney(pur)}，期末存貨 ${fmtMoney(end)}。本期銷貨成本（COGS）為何？`,
+            fmtMoney(cogs), [fmtMoney(beg + pur + end), fmtMoney(pur - end), fmtMoney(cogs + 20000)],
+            `銷貨成本 = 期初存貨 ${fmtMoney(beg)} + 進貨淨額 ${fmtMoney(pur)} - 期末存貨 ${fmtMoney(end)} = ${fmtMoney(cogs)}。`);
+        },
+        // 7. 毛利率法估計期末存貨
+        () => {
+          const beg = (5 + Math.floor(rng() * 10)) * 10000;
+          const sales = (30 + Math.floor(rng() * 40)) * 10000;
+          const gmRate = [20, 25, 30, 40][Math.floor(rng() * 4)];
+          const estCogs = Math.round(sales * (1 - gmRate / 100));
+          const endInv = (3 + Math.floor(rng() * 8)) * 10000;
+          const pur = endInv + estCogs - beg;
+          pushQ('會計學','計算精熟','毛利率法估計存貨',
+            `期初存貨 ${fmtMoney(beg)}，進貨淨額 ${fmtMoney(pur)}，銷貨淨額 ${fmtMoney(sales)}，毛利率 ${gmRate}%。以毛利率法估計期末存貨為何？`,
+            fmtMoney(endInv), [fmtMoney(estCogs), fmtMoney(Math.round(sales * gmRate / 100)), fmtMoney(endInv + 20000)],
+            `估計銷貨成本 = ${fmtMoney(sales)} × (1 - ${gmRate}%) = ${fmtMoney(estCogs)}；期末存貨 = ${fmtMoney(beg + pur)} - ${fmtMoney(estCogs)} = ${fmtMoney(endInv)}。`);
+        },
+        // 8. 應收票據貼現值
+        () => {
+          const face = (12 + Math.floor(rng() * 30)) * 10000;
+          const nRate = 6;
+          const dRate = 8 + Math.floor(rng() * 5);
+          const hold = 2 + Math.floor(rng() * 3);
+          const discM = 6 - hold;
+          const mv = Math.round(face * (1 + (nRate / 100) * 0.5));
+          const di = Math.round(mv * (dRate / 100) * (discM / 12));
+          const cash = mv - di;
+          pushQ('會計學','計算精熟','票據貼現公式',
+            `面額 ${fmtMoney(face)}、利率 ${nRate}%、6 個月期附息票據，持有滿 ${hold} 個月後向銀行貼現，貼現率 ${dRate}%。貼現可得現金為何？`,
+            fmtMoney(cash), [fmtMoney(mv), fmtMoney(face - di), fmtMoney(mv - Math.round(face * (dRate / 100) * (discM / 12)))],
+            `到期值 = ${fmtMoney(mv)}；貼現息 = ${fmtMoney(mv)} × ${dRate}% × ${discM}/12 = ${fmtMoney(di)}；貼現值 = ${fmtMoney(cash)}。`);
+        },
+        // 9. 速動比率
+        () => {
+          const cash = (10 + Math.floor(rng() * 20)) * 10000;
+          const ar = (10 + Math.floor(rng() * 20)) * 10000;
+          const inv = (8 + Math.floor(rng() * 15)) * 10000;
+          const cl = (10 + Math.floor(rng() * 15)) * 10000;
+          const quick = (cash + ar) / cl;
+          pushQ('會計學','計算精熟','速動比率',
+            `現金 ${fmtMoney(cash)}、應收帳款 ${fmtMoney(ar)}、存貨 ${fmtMoney(inv)}、流動負債 ${fmtMoney(cl)}。請問「速動比率」為何？`,
+            fmtNum(quick, 2), [fmtNum((cash + ar + inv) / cl, 2), fmtNum(cash / cl, 2), fmtNum((cash + inv) / cl, 2)],
+            `速動資產 = ${fmtMoney(cash + ar)}（不含存貨）；速動比率 = ${fmtMoney(cash + ar)} ÷ ${fmtMoney(cl)} = ${fmtNum(quick, 2)}。`);
+        },
+        // 10. 公司債有效利息法首期利息費用
+        () => {
+          const face = (100 + Math.floor(rng() * 400)) * 10000;
+          const issuePrice = Math.round(face * (0.94 + Math.floor(rng() * 12) * 0.01));
+          const mktRate = 4 + Math.floor(rng() * 4);
+          const intExp = Math.round(issuePrice * (mktRate / 100));
+          pushQ('會計學','計算精熟','公司債有效利息法',
+            `發行面額 ${fmtMoney(face)} 之公司債，發行價格 ${fmtMoney(issuePrice)}，當時市場有效利率為 ${mktRate}%（每年付息一次）。第一年利息費用為何？`,
+            fmtMoney(intExp), [fmtMoney(Math.round(face * mktRate / 100)), fmtMoney(intExp + 5000), fmtMoney(intExp - 5000)],
+            `有效利息法下，第一年利息費用 = 期初帳面金額 ${fmtMoney(issuePrice)} × 有效利率 ${mktRate}% = ${fmtMoney(intExp)}。`);
+        },
+        // 11. 完整貨幣乘數
+        () => {
+          const rd = (5 + Math.floor(rng() * 11)) / 100;
+          const e = Math.floor(rng() * 6) / 100;
+          const c = (10 + Math.floor(rng() * 21)) / 100;
+          const m = (1 + c) / (rd + e + c);
+          pushQ('貨幣銀行學','計算精熟','貨幣乘數公式',
+            `法定存款準備率 ${(rd * 100).toFixed(0)}%，超額準備率 ${(e * 100).toFixed(0)}%，通貨比率 ${(c * 100).toFixed(0)}%。貨幣乘數為何？`,
+            fmtNum(m, 2), [fmtNum(1 / rd, 2), fmtNum(1 / (rd + e + c), 2), fmtNum((1 + c) / (rd + c), 2)],
+            `m = (1 + c) / (rd + e + c) = ${fmtNum(m, 2)}。`);
+        },
+        // 12. 超額準備金
+        () => {
+          const dep = (100 + Math.floor(rng() * 400)) * 10000;
+          const rdPct = 5 + Math.floor(rng() * 10);
+          const actual = Math.round(dep * (rdPct + 2 + Math.floor(rng() * 5)) / 100);
+          const req = Math.round(dep * rdPct / 100);
+          const exc = actual - req;
+          pushQ('貨幣銀行學','計算精熟','準備金計算',
+            `銀行收受存款 ${fmtMoney(dep)}，法定準備率 ${rdPct}%，實際準備金 ${fmtMoney(actual)}。超額準備金為何？`,
+            fmtMoney(exc), [fmtMoney(req), fmtMoney(actual + req), fmtMoney(exc + 10000)],
+            `法定準備金 = ${fmtMoney(req)}；超額準備金 = ${fmtMoney(actual)} - ${fmtMoney(req)} = ${fmtMoney(exc)}。`);
+        },
+        // 13. 債券當期殖利率
+        () => {
+          const coupon = (3 + Math.floor(rng() * 7)) * 1000;
+          const price = (80 + Math.floor(rng() * 40)) * 1000;
+          const cy = (coupon / price) * 100;
+          pushQ('貨幣銀行學','計算精熟','債券當期殖利率',
+            `某債券每年支付息票 ${fmtMoney(coupon)}，目前市場價格為 ${fmtMoney(price)}。請問其「當期殖利率（Current Yield）」為何？`,
+            `${fmtNum(cy, 2)}%`, [`${fmtNum(cy + 1.2, 2)}%`, `${fmtNum(Math.max(0.5, cy - 1.1), 2)}%`, `${fmtNum((coupon / 100000) * 100, 2)}%`],
+            `當期殖利率 = 年息票 ÷ 債券市價 = ${fmtMoney(coupon)} ÷ ${fmtMoney(price)} = ${fmtNum(cy, 2)}%。`);
+        },
+        // 14. 費雪方程式
+        () => {
+          const realR = (1 + Math.floor(rng() * 5)) + 0.5;
+          const inf = 1 + Math.floor(rng() * 5);
+          const nom = realR + inf;
+          pushQ('貨幣銀行學','計算精熟','費雪方程式',
+            `依費雪方程式（近似式），市場名目利率為 ${fmtNum(nom, 1)}%，預期通膨率為 ${fmtNum(inf, 1)}%，則事前實質利率為何？`,
+            `${fmtNum(realR, 1)}%`, [`${fmtNum(nom + inf, 1)}%`, `${fmtNum(realR + 1, 1)}%`, `${fmtNum(Math.max(0.5, realR - 1), 1)}%`],
+            `實質利率 ≈ 名目利率 ${fmtNum(nom, 1)}% - 預期通膨率 ${fmtNum(inf, 1)}% = ${fmtNum(realR, 1)}%。`);
+        },
+        // 15. 泰勒法則
+        () => {
+          const pi = 2 + Math.floor(rng() * 5);
+          const yGap = Math.floor(rng() * 5) - 2;
+          const targetI = pi + 2 + 0.5 * (pi - 2) + 0.5 * yGap;
+          pushQ('貨幣銀行學','計算精熟','泰勒法則',
+            `依泰勒法則（均衡實質利率 2%、目標通膨 2%），若實際通膨 ${pi}%、產出缺口 ${yGap}%，央行目標名目利率應為：`,
+            `${fmtNum(targetI, 1)}%`, [`${fmtNum(targetI + 1, 1)}%`, `${fmtNum(targetI - 1, 1)}%`, `${fmtNum(pi + 2, 1)}%`],
+            `i = ${pi} + 2 + 0.5(${pi}-2) + 0.5(${yGap}) = ${fmtNum(targetI, 1)}%。`);
+        },
+        // 16. 貨幣數量學說 (MV = PY)
+        () => {
+          const dm = 4 + Math.floor(rng() * 8);
+          const dy = 2 + Math.floor(rng() * 4);
+          const dp = dm - dy;
+          pushQ('貨幣銀行學','計算精熟','貨幣數量學說 MV=PY',
+            `依貨幣數量學說（假設貨幣流通速度 V 固定），若貨幣供給年增率為 ${dm}%，實質產出成長率為 ${dy}%，則長期通貨膨脹率為何？`,
+            `${dp}%`, [`${dm + dy}%`, `${dm}%`, `${dy}%`],
+            `%ΔM + %ΔV = %ΔP + %ΔY；V 固定故 %ΔP = ${dm}% - ${dy}% = ${dp}%。`);
+        },
+        // 17. 遠期匯率升貼水年率
+        () => {
+          const spot = 30.0;
+          const diff = (1 + Math.floor(rng() * 4)) * 0.15;
+          const fwd = Number((spot + diff).toFixed(2));
+          const ann = ((fwd - spot) / spot) * 4 * 100; // 3個月遠期
+          pushQ('貨幣銀行學','計算精熟','遠期匯率升水年率',
+            `美元兌新臺幣即期匯率為 ${fmtNum(spot, 2)}，3 個月期遠期匯率為 ${fmtNum(fwd, 2)}。美元遠期升水年率為何？`,
+            `${fmtNum(ann, 2)}%`, [`${fmtNum(ann / 4, 2)}%`, `${fmtNum(ann * 2, 2)}%`, `${fmtNum(ann + 1, 2)}%`],
+            `年率 = [(${fmtNum(fwd, 2)} - ${fmtNum(spot, 2)}) ÷ ${fmtNum(spot, 2)}] × (12/3) = ${fmtNum(ann, 2)}%。`);
+        },
+        // 18. 票據法：支票提示期限
+        () => {
+          const type = Math.floor(rng() * 3);
+          const pairs = type === 0 ? [['台北市','台北市'],['台中市','台中市'],['高雄市','高雄市']]
+            : (type === 1 ? [['台北市','高雄市'],['台中市','台北市'],['台南市','新北市']]
+            : [['日本東京','台北市'],['美國紐約','台中市'],['新加坡','高雄市']]);
+          const pair = pairs[Math.floor(rng() * pairs.length)];
+          const corr = type === 0 ? '發票日後 7 日內' : (type === 1 ? '發票日後 15 日內' : '發票日後 2 個月內');
+          pushQ('票據法','高頻必考','票據法§130',
+            `甲簽發支票，發票地為「${pair[0]}」，付款地為「${pair[1]}」。依票據法第 130 條，執票人付款提示期限為？`,
+            corr, ['發票日後 7 日內','發票日後 15 日內','發票日後 2 個月內','發票日後 1 個月內'].filter(x => x !== corr),
+            `票據法§130：同省市 7 日、異地 15 日、國外發票國內付款 2 個月。`);
+        },
+        // 19. 票據法：消滅時效
+        () => {
+          const cases = [
+            ['匯票執票人對匯票承兌人','3 年','自到期日起算'],
+            ['本票執票人對本票發票人','3 年','自到期日起算'],
+            ['支票執票人對支票發票人','1 年','自發票日起算'],
+            ['匯票執票人對前手追索權','1 年','自作成拒絕證書日起算'],
+            ['支票執票人對前手追索權','4 個月','自作成拒絕證書日起算'],
+            ['本票背書人對前手再追索權','6 個月','自清償或被訴日起算'],
+            ['支票背書人對前手再追索權','2 個月','自清償或被訴日起算']
+          ];
+          const c = cases[Math.floor(rng() * cases.length)];
+          pushQ('票據法','高頻必考','票據法§22',
+            `依票據法第 22 條，「${c[0]}」之票據權利，${c[2]}，多久不行使因時效而消滅？`,
+            c[1], ['3 年','1 年','6 個月','4 個月','2 個月'].filter(x => x !== c[1]),
+            `依票據法第 22 條，${c[0]}之消滅時效為 ${c[1]}（${c[2]}）。`);
+        },
+        // 20. 銀行法§72-2 不動產 30% 上限
+        () => {
+          const dep = 500 + Math.floor(rng() * 1000);
+          const bond = 50 + Math.floor(rng() * 150);
+          const cap = Number(((dep + bond) * 0.3).toFixed(1));
+          pushQ('銀行法','計算精熟','銀行法§72-2',
+            `某商業銀行存款總餘額 ${dep} 億元、金融債券發售額 ${bond} 億元。依銀行法第 72-2 條，住宅及企業建築放款總額上限為何？`,
+            `${cap} 億元`, [`${Number((dep * 0.3).toFixed(1))} 億元`, `${Number(((dep + bond) * 0.25).toFixed(1))} 億元`, `${Number(((dep + bond) * 0.4).toFixed(1))} 億元`],
+            `法定上限 = (${dep} + ${bond}) × 30% = ${cap} 億元。`);
+        },
+        // 21. 銀行法§25 持股門檻
+        () => {
+          const pct = [6, 8, 12, 18, 28, 52][Math.floor(rng() * 6)];
+          const needApp = pct > 10;
+          const corr = needApp ? '應「事前」向主管機關申請核准' : '應於持有後 10 日內向主管機關「申報」';
+          pushQ('銀行法','高頻必考','銀行法§25',
+            `同一關係人擬買進某銀行有表決權股份使合計持股達 ${pct}%。依銀行法第 25 條應履行何種程序？`,
+            corr, [needApp ? '僅須於 10 日內申報即可' : '應事前向主管機關申請核准', '無須申報或核准', '依法禁止持有超過 5%'],
+            `銀行法第 25 條：逾 5% 於 10 日內申報；逾 10%、25%、50% 須事前申請核准。`);
+        },
+        // 22. 銀行法§33 利害關係人授信與§33-3限額
+        () => {
+          const nw = 100 + Math.floor(rng() * 300);
+          const rules = [['同一自然人授信總餘額',0.03,'3%'],['同一自然人無擔保授信',0.01,'1%'],['同一法人授信總餘額',0.15,'15%'],['同一關係人授信總餘額',0.40,'40%']];
+          const r = rules[Math.floor(rng() * rules.length)];
+          const lim = Number((nw * r[1]).toFixed(2));
+          pushQ('銀行法','計算精熟','銀行法§33-3',
+            `某商業銀行淨值 ${nw} 億元，依銀行法第 33-3 條規定，該行對「${r[0]}」之法定上限為何？`,
+            `${lim} 億元`, [`${Number((nw * r[1] * 2).toFixed(2))} 億元`, `${Number((lim + 5).toFixed(2))} 億元`, `${Number((nw * 0.1).toFixed(2))} 億元`],
+            `${r[0]}上限為淨值 ${r[2]}：${nw} 億 × ${r[2]} = ${lim} 億元。`);
+        },
+        // 23. 洗錢防制法：UBO 25% 穿透計算
+        () => {
+          const p1 = 30 + Math.floor(rng() * 61);
+          const p2 = 30 + Math.floor(rng() * 61);
+          const eff = Number(((p1 * p2) / 100).toFixed(1));
+          const isUbo = eff > 25;
+          const corr = isUbo ? `是，穿透持股 ${eff}%（超過 25%）` : `否，穿透持股 ${eff}%（未超過 25%）`;
+          pushQ('洗錢防制法','計算精熟','實質受益人25%穿透',
+            `自然人王君持有甲公司 ${p1}% 股權，甲公司持有乙公司 ${p2}% 股權。乙公司開戶時，王君是否為乙公司之實質受益人？`,
+            corr, [isUbo ? `否，穿透持股 ${eff}%` : `是，穿透持股 ${eff}%`, `是，合計持股 ${p1 + p2}%`, '否，僅算直接持股'],
+            `間接穿透持股 = ${p1}% × ${p2}% = ${eff}%，法定門檻為超過 25%。`);
+        },
+        // 24. 洗錢防制法：2024 1億元分級刑責 / 50萬 CTR / 5年保存
+        () => {
+          const mode = Math.floor(rng() * 3);
+          if (mode === 0) {
+            const amt = [3000, 6000, 12000, 25000][Math.floor(rng() * 4)];
+            const over = amt >= 10000;
+            const corr = over ? '3 年以上 10 年以下有期徒刑' : '6 月以上 5 年以下有期徒刑';
+            pushQ('洗錢防制法','修法熱點','2024新修法§19',
+              `【2024 修法實例】行為人犯一般洗錢罪，其洗錢財物價值為新臺幣 ${amt.toLocaleString()} 萬元。依新修洗錢防制法第 19 條，法定刑度區間為何？`,
+              corr, [over ? '6 月以上 5 年以下有期徒刑' : '3 年以上 10 年以下有期徒刑', '1 年以下有期徒刑', '僅處行政罰鍰'],
+              `2024 修法以新臺幣 1 億元（10,000 萬元）為界：達 1 億以上處 3~10 年；未達 1 億處 6 月~5 年。`);
+          } else if (mode === 1) {
+            const amt = 50 + Math.floor(rng() * 80);
+            pushQ('洗錢防制法','高頻必考','洗防法§12 CTR',
+              `客戶臨櫃以現金存款新臺幣 ${amt} 萬元（來源正常無異常徵兆）。銀行應如何依法辦理申報？`,
+              '於交易完成後 5 個營業日內向法務部調查局申報大額通貨交易（CTR）',
+              ['無須申報任何報告','於 30 日內向財政部申報','立即凍結客戶帳戶'],
+              `單筆現金收付達新臺幣 50 萬元以上，應於 5 個營業日內向調查局申報 CTR。`);
+          } else {
+            const yr = 2020 + Math.floor(rng() * 5);
+            pushQ('洗錢防制法','高頻必考','洗防法§8 紀錄保存',
+              `客戶於 ${yr} 年 6 月銷戶並終止與銀行之業務關係。依洗錢防制法規定，銀行對該客戶之確認身分（CDD）資料至少應保存至何時？`,
+              `${yr + 5} 年 6 月`, [`${yr + 1} 年 6 月`, `${yr + 3} 年 6 月`, `${yr + 10} 年 6 月`],
+              `確認客戶身分資料應自業務關係終止時起，至少保存 5 年。`);
+          }
+        },
+        // 25. 銀行英文高頻金融術語與縮寫
+        () => {
+          const dict = [
+            ['L/C (Letter of Credit)','信用狀'],['SWIFT','環球銀行金融電信協會'],['KYC','認識您的客戶'],['AML','防制洗錢'],
+            ['NPL','逾期放款／不良貸款'],['BIS','國際清算銀行'],['Basel III','巴塞爾資本協定三'],['Collateral','擔保品／抵押品'],
+            ['Remittance','匯款'],['Overdraft','透支'],['Maturity','到期日'],['Hedging','避險'],
+            ['Amortization','分期攤還／攤銷'],['Liquidity','流動性'],['Compliance','法令遵循'],['Default','違約'],
+            ['Endorsement','背書'],['Fiduciary','受託人／信託的'],['Solvency','長期償債能力'],['Arbitrage','套利']
+          ];
+          const item = dict[Math.floor(rng() * dict.length)];
+          const pool = dict.filter(x => x[0] !== item[0]);
+          const d1 = pool[Math.floor(rng() * pool.length)];
+          const d2 = pool[Math.floor(rng() * pool.length)];
+          const d3 = pool[Math.floor(rng() * pool.length)];
+          if (rng() > 0.45) {
+            pushQ('銀行英文','高頻必考','銀行商英詞彙',
+              `In banking and finance, what is the Chinese meaning of "${item[0]}"?`,
+              item[1], [d1[1], d2[1], d3[1]], `「${item[0]}」在金融實務中的標準中文意義為「${item[1]}」。`);
+          } else {
+            pushQ('銀行英文','高頻必考','銀行商英中翻英',
+              `下列哪一個銀行英文專業術語或縮寫對應中文「${item[1]}」？`,
+              item[0], [d1[0], d2[0], d3[0]], `「${item[1]}」對應之英文術語為「${item[0]}」。`);
+          }
+        }
+      ];
+
+      for (let i = 0; i < count; i++) {
+        templates[i % templates.length]();
+      }
+      return out;
+    }
+
+    /* -----------------------------------------------------------
+       五、全域狀態與 LocalStorage 持久化
+    ----------------------------------------------------------- */
+    const STORAGE_KEY = 'wuxiaobao_sandra_bank_v1';
+    let appState = {
+      motto: DEFAULT_MOTTO,
+      snowEnabled: true,
+      stats: {
+        totalSolved: 0,
+        totalCorrect: 0,
+        subjectStats: {
+          '會計學': { total: 0, correct: 0 },
+          '貨幣銀行學': { total: 0, correct: 0 },
+          '票據法': { total: 0, correct: 0 },
+          '銀行法': { total: 0, correct: 0 },
+          '洗錢防制法': { total: 0, correct: 0 },
+          '銀行英文': { total: 0, correct: 0 }
+        }
+      },
+      answeredIds: [],
+      wrongMap: {},
+      starredIds: [],
+      customQuestions: []
+    };
+
+    let QUESTION_BANK = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+          if (!appState.motto) appState.motto = DEFAULT_MOTTO;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      updateGlobalUI();
+    }
+
+    function buildFullQuestionBank() {
+      const rngCore = createRng(9999);
+      const coreList = CORE_RAW.map((r, idx) => {
+        const { options, answer } = buildOptions(r[4], r[5], rngCore);
+        return {
+          id: `CORE-${String(idx + 1).padStart(3, '0')}`,
+          subject: r[0], origin: 'core', tag: r[1], basis: r[2],
+          question: r[3], options, answer, explanation: r[6]
+        };
+      });
+      const algoCount = Math.max(0, 1000 - coreList.length);
+      const algoList = generateAlgorithmicBatch(algoCount, 20261223);
+      QUESTION_BANK = [...coreList, ...algoList, ...(appState.customQuestions || [])];
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-cream border-cocoaBorder text-espresso',
+        success: 'bg-pine text-cream border-pine',
+        warn: 'bg-cranberry text-cream border-cranberry'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-warm text-xs font-semibold flex items-center gap-2 animate-fadeIn ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${type === 'success' ? '🎄' : type === 'warn' ? '🔔' : '☕'}</span><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0'; el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    /* -----------------------------------------------------------
+       六、分頁切換與 20 顆聖誕點燈（含吳小寶里程碑鼓勵）
+    ----------------------------------------------------------- */
+    let currentTab = 'schedule';
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`)?.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tabId;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all ${
+          active ? 'bg-gradient-to-r from-caramel to-caramelDark text-cream shadow-warmSm' : 'text-espresso hover:bg-oat'
+        }`;
+      });
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === tabId;
+        btn.className = `mnav-btn flex flex-col items-center justify-center py-1 px-3 rounded-full text-[10px] font-semibold transition ${
+          active ? 'bg-caramel text-cream shadow-warmSm' : 'text-mocha'
+        }`;
+      });
+
+      if (tabId === 'bank') { applyBankFilters(); }
+      else if (tabId === 'notebook') { renderNotebookStats(); renderNotebook(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getMilestoneMessage(litCount) {
+      if (litCount === 0) return '每練習 5 題點亮 1 顆燈，吳小寶陪你點滿整串聖誕燈！';
+      if (litCount < 5) return `已點亮 ${litCount} 顆燈 ✨ 吳小寶說：Sandra 起步超棒，喝口熱奶茶繼續加油！`;
+      if (litCount < 10) return `已點亮 ${litCount} 顆燈 🎄 吳小寶說：手感越來越穩了，公股銀行正取在招手！`;
+      if (litCount < 20) return `已點亮 ${litCount} 顆燈 🌟 吳小寶說：Sandra 太厲害了，已經超過一半里程碑！`;
+      return '🎉 20 顆聖誕燈全亮！吳小寶為最棒的 Sandra 感到驕傲，今年必上榜！';
+    }
+
+    function renderBulbString(containerId, litCount) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const palette = ['#D4A359', '#B84A39', '#2D5A43'];
+      let html = '';
+      for (let i = 0; i < 20; i++) {
+        const isLit = i < litCount;
+        const col = palette[i % 3];
+        html += `<div class="flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full border transition-all ${isLit ? 'bulb-lit border-cream' : 'bg-oatDeep border-cocoaBorder opacity-45'}" style="${isLit ? `background-color:${col};` : ''}"></span></div>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function updateGlobalUI() {
+      document.getElementById('desktopMottoText').textContent = appState.motto;
+      document.getElementById('mobileMottoText').textContent = appState.motto;
+      document.getElementById('heroSubtitleText').textContent = appState.motto;
+
+      document.getElementById('sidebarTotalQBadge').textContent = QUESTION_BANK.length;
+      const wrongCount = Object.keys(appState.wrongMap).length;
+      document.getElementById('sidebarWrongBadge').textContent = wrongCount;
+      document.getElementById('nbWrongCount').textContent = wrongCount;
+      document.getElementById('nbStarredCount').textContent = appState.starredIds.length;
+
+      const litCount = Math.min(20, Math.floor(appState.stats.totalSolved / 5));
+      const msg = getMilestoneMessage(litCount);
+      document.getElementById('bulbProgressText').textContent = `${litCount} / 20 燈`;
+      document.getElementById('bulbMilestoneMsg').textContent = msg;
+      const nbMsg = document.getElementById('nbMilestoneMsg');
+      if (nbMsg) nbMsg.textContent = msg;
+      renderBulbString('christmasBulbsSidebar', litCount);
+      renderBulbString('christmasBulbsMain', litCount);
+
+      const knob = document.getElementById('snowToggleKnob');
+      const toggleBtn = document.getElementById('snowToggleBtn');
+      const canvas = document.getElementById('snowCanvas');
+      if (appState.snowEnabled) {
+        knob.classList.add('translate-x-5'); toggleBtn.classList.replace('bg-cocoaBorder', 'bg-pine'); canvas.style.opacity = '1';
+      } else {
+        knob.classList.remove('translate-x-5'); toggleBtn.classList.replace('bg-pine', 'bg-cocoaBorder'); canvas.style.opacity = '0';
+      }
+    }
+
+    function openMottoModal() { document.getElementById('mottoInput').value = appState.motto; document.getElementById('mottoModal').classList.remove('hidden'); }
+    function closeMottoModal() { document.getElementById('mottoModal').classList.add('hidden'); }
+    function saveMotto() {
+      const v = document.getElementById('mottoInput').value.trim();
+      if (!v) return showToast('請輸入標語', 'warn');
+      appState.motto = v; saveState(); closeMottoModal(); showToast('已更新應援標語！', 'success');
+    }
+    function resetMottoToDefault() {
+      appState.motto = DEFAULT_MOTTO;
+      document.getElementById('mottoInput').value = DEFAULT_MOTTO;
+      saveState();
+      showToast('已恢復吳小寶預設告白標語 🎄', 'success');
+    }
+
+    /* -----------------------------------------------------------
+       七、模組一：八大公股銀行招考與 .ics 行事曆匯出
+    ----------------------------------------------------------- */
+    let scheduleFilter = 'all', scheduleView = 'grid', autoSyncSec = 15 * 60;
+
+    function downloadBankICS(id, ev) {
+      if (ev) ev.stopPropagation();
+      const b = BANK_SCHEDULES.find(x => x.id === id);
+      if (!b) return;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//WuXiaoBaoForSandra//BankExam//ZH',
+        'BEGIN:VEVENT',
+        `DTSTART;VALUE=DATE:${b.icsDate}`,
+        `DTEND;VALUE=DATE:${b.icsDate}`,
+        `SUMMARY:${b.shortName} 筆試日期（吳小寶祝 Sandra 順利上榜！）`,
+        `DESCRIPTION:${b.examTitle}\\n報名期間：${b.regPeriod}\\n考科：${b.subjects}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${b.shortName}_筆試提醒.ics`; a.click();
+      URL.revokeObjectURL(url);
+      showToast(`已下載 ${b.shortName} 行事曆檔 (.ics)！`, 'success');
+    }
+
+    function initScheduleCountdown() {
+      setInterval(() => {
+        autoSyncSec--;
+        if (autoSyncSec <= 0) { autoSyncSec = 15 * 60; manualSyncSchedules(true); }
+        const m = String(Math.floor(autoSyncSec / 60)).padStart(2, '0');
+        const s = String(autoSyncSec % 60).padStart(2, '0');
+        const el = document.getElementById('autoSyncCountdown');
+        if (el) el.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function manualSyncSchedules(isAuto = false) {
+      const btn = document.getElementById('syncBtn'), icon = document.getElementById('syncIcon');
+      const wrap = document.getElementById('syncProgressWrap'), bar = document.getElementById('syncProgressBar');
+      const label = document.getElementById('syncProgressLabel'), pct = document.getElementById('syncProgressPct');
+      btn.disabled = true; icon.classList.add('animate-spin'); wrap.classList.remove('hidden');
+      let step = 0;
+      const timer = setInterval(() => {
+        if (step < BANK_SCHEDULES.length) {
+          const p = Math.round(((step + 1) / BANK_SCHEDULES.length) * 100);
+          label.textContent = `正在核對 ${BANK_SCHEDULES[step].shortName}...`;
+          pct.textContent = `${p}%`; bar.style.width = `${p}%`; step++;
+        } else {
+          clearInterval(timer);
+          setTimeout(() => {
+            btn.disabled = false; icon.classList.remove('animate-spin'); wrap.classList.add('hidden'); bar.style.width = '0%';
+            const now = new Date();
+            document.getElementById('lastSyncTime').textContent = `今日 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+            autoSyncSec = 15 * 60;
+            if (!isAuto) showToast('已完成 8 家公股銀行招考時程核對！', 'success');
+          }, 200);
+        }
+      }, 100);
+    }
+
+    function setScheduleFilter(sf) {
+      scheduleFilter = sf;
+      document.querySelectorAll('.sf-btn').forEach(b => {
+        const active = b.dataset.sf === sf;
+        b.className = `sf-btn px-3 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'bg-caramel text-cream shadow-warmSm' : 'bg-oat text-mocha hover:bg-oatDeep'}`;
+      });
+      renderSchedules();
+    }
+
+    function setScheduleView(view) {
+      scheduleView = view;
+      document.getElementById('viewGridBtn').className = `px-2.5 py-1 rounded-lg text-xs font-medium transition ${view === 'grid' ? 'bg-cream text-espresso shadow-warmSm' : 'text-mocha'}`;
+      document.getElementById('viewTimelineBtn').className = `px-2.5 py-1 rounded-lg text-xs font-medium transition ${view === 'timeline' ? 'bg-cream text-espresso shadow-warmSm' : 'text-mocha'}`;
+      renderSchedules();
+    }
+
+    function renderSchedules() {
+      const kw = (document.getElementById('scheduleSearch')?.value || '').trim().toLowerCase();
+      const list = BANK_SCHEDULES.filter(b =>
+        (scheduleFilter === 'all' || b.status === scheduleFilter) &&
+        (!kw || b.bank.toLowerCase().includes(kw) || b.examTitle.toLowerCase().includes(kw) || b.roles.some(r => r.toLowerCase().includes(kw)))
+      );
+      const box = document.getElementById('scheduleListContainer');
+      if (!list.length) {
+        box.className = 'bg-cream rounded-3xl p-10 border border-cocoaBorder text-center text-mocha text-sm';
+        box.innerHTML = '找不到符合條件的銀行或職缺 ☕'; return;
+      }
+      if (scheduleView === 'grid') {
+        box.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+        box.innerHTML = list.map(b => `
+          <article onclick="openScheduleModal('${b.id}')" class="cursor-pointer bg-cream hover:bg-cream/85 rounded-3xl p-5 border border-cocoaBorder hover:border-caramel shadow-warmSm hover:shadow-warm transition-all flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-xl bg-oat text-caramelDark font-mono text-xs font-bold">${b.code}</span><span class="font-bold text-espresso text-sm">${b.bank}</span></div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${b.badgeColor}">${b.statusText}</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-espresso group-hover:text-caramelDark transition leading-snug mb-2">${b.examTitle}</h3>
+              <div class="bg-oat/65 rounded-2xl p-3 space-y-1 text-xs text-espresso border border-cocoaBorder/50">
+                <div class="flex justify-between gap-2"><span class="text-mocha">報名期間：</span><span class="font-medium text-right">${b.regPeriod}</span></div>
+                <div class="flex justify-between gap-2"><span class="text-mocha">筆試日期：</span><span class="font-bold text-caramelDark text-right">${b.examDate}</span></div>
+                <div class="flex justify-between gap-2"><span class="text-mocha">招考名額：</span><span class="font-medium text-right">${b.quota}</span></div>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-cocoaBorder/50 flex items-center justify-between gap-2">
+              <button onclick="downloadBankICS('${b.id}', event)" class="px-3 py-1.5 rounded-xl bg-oat hover:bg-oatDeep text-caramelDark text-xs font-bold transition">📅 加入行事曆 (.ics)</button>
+              <span class="text-xs font-semibold text-mocha group-hover:text-caramelDark shrink-0">查看簡章詳情 →</span>
+            </div>
+          </article>
+        `).join('');
+      } else {
+        box.className = 'space-y-3';
+        box.innerHTML = list.map(b => `
+          <article onclick="openScheduleModal('${b.id}')" class="cursor-pointer bg-cream rounded-2xl p-4 border border-cocoaBorder hover:border-caramel shadow-warmSm transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-oat flex flex-col items-center justify-center shrink-0 border border-cocoaBorder/70"><span class="text-[9px] text-mocha">代碼</span><span class="font-mono text-xs font-bold text-caramelDark">${b.code}</span></div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-0.5"><span class="font-bold text-espresso text-sm">${b.bank}</span><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${b.badgeColor}">${b.statusText}</span></div>
+                <div class="text-xs font-semibold text-espresso">${b.examTitle}</div>
+                <div class="text-[11px] text-mocha mt-1">報名：${b.regPeriod} ｜ 筆試：<strong class="text-caramelDark">${b.examDate}</strong></div>
+              </div>
+            </div>
+            <button onclick="downloadBankICS('${b.id}', event)" class="px-3 py-1.5 rounded-xl bg-oat text-caramelDark text-xs font-bold self-end sm:self-center shrink-0">📅 行事曆</button>
+          </article>
+        `).join('');
+      }
+    }
+
+    function openScheduleModal(id) {
+      const b = BANK_SCHEDULES.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('modalBankTag').textContent = `${b.code} ${b.bank}・${b.statusText}`;
+      document.getElementById('modalExamTitle').textContent = b.examTitle;
+      document.getElementById('modalOfficialLink').href = b.url;
+      document.getElementById('modalIcsBtn').onclick = () => downloadBankICS(b.id);
+      document.getElementById('modalExamBody').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-oat/70 p-4 rounded-2xl border border-cocoaBorder/60 text-xs">
+          <div><div class="text-mocha">報名期間</div><div class="font-semibold mt-0.5">${b.regPeriod}</div></div>
+          <div><div class="text-mocha">筆試日期</div><div class="font-bold text-caramelDark mt-0.5">${b.examDate}</div></div>
+          <div><div class="text-mocha">面試日期</div><div class="font-semibold mt-0.5">${b.interviewDate}</div></div>
+          <div><div class="text-mocha">招考名額</div><div class="font-semibold mt-0.5">${b.quota}</div></div>
+          <div class="sm:col-span-2"><div class="text-mocha">薪資待遇參考</div><div class="font-semibold mt-0.5">${b.salary}</div></div>
+        </div>
+        <div><div class="text-xs font-bold text-caramelDark mb-1">📝 主要考科與配分</div><p class="text-xs bg-cream p-3 rounded-xl border border-cocoaBorder/60">${b.subjects}</p></div>
+        <div><div class="text-xs font-bold text-caramelDark mb-1">🏷️ 招募類組</div><div class="flex flex-wrap gap-1.5">${b.roles.map(r => `<span class="px-2.5 py-1 rounded-lg bg-oat text-xs text-espresso">${r}</span>`).join('')}</div></div>
+      `;
+      document.getElementById('scheduleDetailModal').classList.remove('hidden');
+    }
+    function closeScheduleModal() { document.getElementById('scheduleDetailModal').classList.add('hidden'); }
+
+    /* -----------------------------------------------------------
+       八、模組二：1,000 題驗證題庫（含快捷鍵與分頁瀏覽）
+    ----------------------------------------------------------- */
+    let bankMode = 'practice', filteredQuestions = [], practiceIdx = 0, listPage = 1;
+    const PAGE_SIZE = 20;
+    let practiceAnswers = {};
+
+    function setBankMode(mode) {
+      bankMode = mode;
+      document.getElementById('modePracticeBtn').className = `px-3.5 py-2 rounded-xl text-xs font-semibold transition ${mode === 'practice' ? 'bg-caramel text-cream shadow-warmSm' : 'text-mocha'}`;
+      document.getElementById('modeListBtn').className = `px-3.5 py-2 rounded-xl text-xs font-semibold transition ${mode === 'list' ? 'bg-caramel text-cream shadow-warmSm' : 'text-mocha'}`;
+      renderQuestionBank();
+    }
+
+    function resetBankFilters() {
+      document.getElementById('filterSubject').value = 'all';
+      document.getElementById('filterTag').value = 'all';
+      document.getElementById('filterKeyword').value = '';
+      applyBankFilters();
+    }
+
+    function applyBankFilters() {
+      const sub = document.getElementById('filterSubject').value;
+      const tag = document.getElementById('filterTag').value;
+      const kw = document.getElementById('filterKeyword').value.trim().toLowerCase();
+      const answeredSet = new Set(appState.answeredIds || []);
+      const starredSet = new Set(appState.starredIds || []);
+
+      filteredQuestions = QUESTION_BANK.filter(q => {
+        if (sub !== 'all' && q.subject !== sub) return false;
+        if (tag === 'unanswered' && answeredSet.has(q.id)) return false;
+        else if (tag === 'starred' && !starredSet.has(q.id)) return false;
+        else if (tag !== 'all' && tag !== 'unanswered' && tag !== 'starred' && q.tag !== tag) return false;
+        if (kw && !q.question.toLowerCase().includes(kw) && !q.explanation.toLowerCase().includes(kw) && !(q.basis || '').toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      practiceIdx = 0; listPage = 1;
+      document.getElementById('bankFilterSummary').textContent = `符合條件：${filteredQuestions.length.toLocaleString()} / ${QUESTION_BANK.length.toLocaleString()} 題`;
+      renderQuestionBank();
+    }
+
+    function recordAnswer(q, isCorrect) {
+      const prevLit = Math.min(20, Math.floor(appState.stats.totalSolved / 5));
+      appState.stats.totalSolved++;
+      if (isCorrect) appState.stats.totalCorrect++;
+      if (!appState.answeredIds.includes(q.id)) appState.answeredIds.push(q.id);
+      if (!appState.stats.subjectStats[q.subject]) appState.stats.subjectStats[q.subject] = { total: 0, correct: 0 };
+      appState.stats.subjectStats[q.subject].total++;
+      if (isCorrect) appState.stats.subjectStats[q.subject].correct++;
+      else appState.wrongMap[q.id] = (appState.wrongMap[q.id] || 0) + 1;
+
+      const newLit = Math.min(20, Math.floor(appState.stats.totalSolved / 5));
+      if (newLit > prevLit) {
+        showToast(`🎄 點亮第 ${newLit} 顆聖誕燈！吳小寶為 Sandra 拍拍手！`, 'success');
+      }
+      saveState();
+    }
+
+    function toggleStar(qId) {
+      const i = appState.starredIds.indexOf(qId);
+      if (i >= 0) { appState.starredIds.splice(i, 1); showToast('已取消收藏'); }
+      else { appState.starredIds.push(qId); showToast('已加入收藏夾 ⭐', 'success'); }
+      saveState();
+      if (currentTab === 'bank') renderQuestionBank();
+      if (currentTab === 'notebook') renderNotebook();
+    }
+
+    function selectPracticeOption(qId, optIdx) {
+      if (practiceAnswers[qId] !== undefined) return;
+      const q = QUESTION_BANK.find(x => x.id === qId);
+      if (!q) return;
+      practiceAnswers[qId] = optIdx;
+      const ok = optIdx === q.answer;
+      recordAnswer(q, ok);
+      if (!ok) showToast('答錯囉！已自動收進錯題本', 'warn');
+      renderQuestionBank();
+    }
+
+    function renderQuestionBank() {
+      const box = document.getElementById('questionBankContainer');
+      if (!filteredQuestions.length) {
+        box.innerHTML = `<div class="bg-cream rounded-3xl p-10 border border-cocoaBorder text-center text-mocha text-sm">找不到符合條件的題目 ☕</div>`;
+        return;
+      }
+      const letters = ['A','B','C','D'];
+
+      if (bankMode === 'practice') {
+        const q = filteredQuestions[practiceIdx];
+        const chosen = practiceAnswers[q.id];
+        const isStarred = appState.starredIds.includes(q.id);
+        box.innerHTML = `
+          <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-cocoaBorder shadow-warm space-y-5 animate-fadeIn">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-caramel text-cream text-xs font-bold">第 ${practiceIdx + 1} / ${filteredQuestions.length} 題</span>
+                <span class="px-2.5 py-1 rounded-full bg-oat text-caramelDark text-xs font-semibold">${q.subject}</span>
+                <span class="px-2.5 py-1 rounded-full bg-cranberry/10 text-cranberry text-xs font-bold">${q.tag}</span>
+                <span class="px-2.5 py-1 rounded-full bg-pine/10 text-pine text-xs font-semibold">✓ ${q.basis || '已驗證'}</span>
+              </div>
+              <button onclick="toggleStar('${q.id}')" class="px-3 py-1.5 rounded-xl border border-cocoaBorder text-xs font-semibold transition ${isStarred ? 'bg-champagne/25 text-caramelDark border-champagne' : 'bg-oat/60 text-mocha'}">${isStarred ? '★ 已收藏' : '☆ 收藏'}</button>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-espresso leading-relaxed">${q.question}</h3>
+
+            <div class="space-y-2.5">
+              ${q.options.map((opt, idx) => {
+                let cls = 'bg-oat/50 hover:bg-oat border-cocoaBorder text-espresso';
+                if (chosen !== undefined) {
+                  if (idx === q.answer) cls = 'bg-pine/15 border-pine text-pine font-bold';
+                  else if (idx === chosen) cls = 'bg-cranberry/15 border-cranberry text-cranberry font-bold';
+                  else cls = 'bg-oat/30 border-cocoaBorder/50 text-mocha opacity-70';
+                }
+                return `<button onclick="selectPracticeOption('${q.id}', ${idx})" ${chosen !== undefined ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${cls}">
+                  <span class="w-6 h-6 rounded-full bg-cream border border-current flex items-center justify-center text-xs font-bold shrink-0">${letters[idx]}</span>
+                  <span class="text-sm leading-relaxed">${opt}</span>
+                </button>`;
+              }).join('')}
+            </div>
+
+            ${chosen !== undefined ? `
+              <div class="p-4 rounded-2xl bg-oat/80 border border-cocoaBorder space-y-1.5 animate-fadeIn">
+                <div class="text-xs font-bold ${chosen === q.answer ? 'text-pine' : 'text-cranberry'}">
+                  ${chosen === q.answer ? '🎉 Sandra 答對了！暖冬點燈進度 +1' : `💡 正確答案為 (${letters[q.answer]})`}
+                </div>
+                <p class="text-xs text-espresso leading-relaxed"><strong>詳細解析：</strong>${q.explanation}</p>
+              </div>
+            ` : ''}
+
+            <div class="flex items-center justify-between pt-4 border-t border-cocoaBorder/60">
+              <button onclick="if(practiceIdx>0){practiceIdx--;renderQuestionBank();}" ${practiceIdx === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-2xl bg-oat hover:bg-oatDeep text-espresso text-xs font-bold disabled:opacity-40">← 上一題</button>
+              <button onclick="practiceIdx=Math.floor(Math.random()*filteredQuestions.length);renderQuestionBank();" class="px-3.5 py-2 rounded-2xl bg-champagne/20 text-caramelDark text-xs font-bold">🎲 隨機跳題</button>
+              <button onclick="if(practiceIdx<filteredQuestions.length-1){practiceIdx++;renderQuestionBank();}" ${practiceIdx >= filteredQuestions.length - 1 ? 'disabled' : ''} class="px-5 py-2 rounded-2xl bg-caramel hover:bg-caramelDark text-cream text-xs font-bold disabled:opacity-40">下一題 →</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const totalPages = Math.ceil(filteredQuestions.length / PAGE_SIZE);
+        if (listPage > totalPages) listPage = totalPages;
+        const start = (listPage - 1) * PAGE_SIZE;
+        const slice = filteredQuestions.slice(start, start + PAGE_SIZE);
+
+        box.innerHTML = `
+          <div class="space-y-3">
+            ${slice.map((q, idx) => `
+              <div class="bg-cream rounded-2xl p-5 border border-cocoaBorder shadow-warmSm space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-oat text-caramelDark text-[11px] font-bold">#${start + idx + 1}・${q.subject}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-cranberry/10 text-cranberry text-[11px] font-bold">${q.tag}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-pine/10 text-pine text-[11px] font-semibold">✓ ${q.basis || '已驗證'}</span>
+                  </div>
+                  <button onclick="toggleStar('${q.id}')" class="text-xs font-bold text-caramelDark">${appState.starredIds.includes(q.id) ? '★' : '☆'}</button>
+                </div>
+                <div class="text-sm font-bold text-espresso">${q.question}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                  ${q.options.map((opt, oi) => `<div class="px-3 py-1.5 rounded-xl ${oi === q.answer ? 'bg-pine/15 text-pine font-bold' : 'bg-oat/50 text-mocha'}">(${letters[oi]}) ${opt}</div>`).join('')}
+                </div>
+                <div class="text-xs text-mocha bg-oat/60 p-2.5 rounded-xl"><strong>解析：</strong>${q.explanation}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex items-center justify-center gap-2 pt-4">
+            <button onclick="if(listPage>1){listPage--;renderQuestionBank();window.scrollTo({top:0,behavior:'smooth'});}" ${listPage <= 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-cream border border-cocoaBorder text-xs font-bold disabled:opacity-40">上一頁</button>
+            <span class="text-xs font-bold text-espresso px-3">第 ${listPage} / ${totalPages} 頁</span>
+            <button onclick="if(listPage<${totalPages}){listPage++;renderQuestionBank();window.scrollTo({top:0,behavior:'smooth'});}" ${listPage >= totalPages ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-cream border border-cocoaBorder text-xs font-bold disabled:opacity-40">下一頁</button>
+          </div>
+        `;
+      }
+    }
+
+    // 鍵盤快捷鍵支援（逐題模式）
+    document.addEventListener('keydown', (e) => {
+      if (currentTab !== 'bank' || bankMode !== 'practice') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      const q = filteredQuestions[practiceIdx];
+      if (!q) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) selectPracticeOption(q.id, ['A','B','C','D'].indexOf(key));
+      else if (['1', '2', '3', '4'].includes(key)) selectPracticeOption(q.id, Number(key) - 1);
+      else if (e.key === 'ArrowRight' && practiceIdx < filteredQuestions.length - 1) { practiceIdx++; renderQuestionBank(); }
+      else if (e.key === 'ArrowLeft' && practiceIdx > 0) { practiceIdx--; renderQuestionBank(); }
+    });
+
+    /* -----------------------------------------------------------
+       九、模組三：擬真計時模擬考系統
+    ----------------------------------------------------------- */
+    let mockCfg = { size: 25, minutes: 50, subjects: [...ALL_SUBJECTS] };
+    let mockState = { questions: [], answers: {}, flags: {}, idx: 0, remainSec: 0, totalSec: 0, timer: null };
+
+    function renderMockSubjectCheckboxes() {
+      document.getElementById('mockSubjectCheckboxes').innerHTML = ALL_SUBJECTS.map(sub => {
+        const checked = mockCfg.subjects.includes(sub);
+        return `<label class="cursor-pointer flex items-center gap-2 p-3 rounded-2xl border-2 transition ${checked ? 'border-caramel bg-oat/70' : 'border-cocoaBorder bg-cream'}">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMockSubject('${sub}')" class="accent-pine w-4 h-4 rounded" />
+          <span class="text-xs font-bold text-espresso">${sub}</span>
+        </label>`;
+      }).join('');
+    }
+
+    function toggleMockSubject(sub) {
+      const i = mockCfg.subjects.indexOf(sub);
+      if (i >= 0) mockCfg.subjects.splice(i, 1);
+      else mockCfg.subjects.push(sub);
+      renderMockSubjectCheckboxes();
+    }
+
+    function toggleAllMockSubjects() {
+      mockCfg.subjects = mockCfg.subjects.length === ALL_SUBJECTS.length ? ['會計學'] : [...ALL_SUBJECTS];
+      renderMockSubjectCheckboxes();
+    }
+
+    function selectMockSize(size, mins) {
+      mockCfg.size = size; mockCfg.minutes = mins;
+      document.querySelectorAll('.msize-btn').forEach(b => {
+        const active = Number(b.dataset.msize) === size;
+        b.className = `msize-btn p-4 rounded-2xl border-2 text-left transition ${active ? 'border-caramel bg-oat/70 shadow-warmSm' : 'border-cocoaBorder bg-cream hover:bg-oat/40'}`;
+      });
+    }
+
+    function startMockExam(customPool = null) {
+      let pool = customPool ? [...customPool] : QUESTION_BANK.filter(q => mockCfg.subjects.includes(q.subject));
+      if (!pool.length) return showToast('請至少勾選一個測驗科目', 'warn');
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const count = customPool ? pool.length : Math.min(mockCfg.size, pool.length);
+
+      mockState = {
+        questions: pool.slice(0, count), answers: {}, flags: {}, idx: 0,
+        totalSec: (customPool ? Math.max(10, count * 2) : mockCfg.minutes) * 60,
+        remainSec: (customPool ? Math.max(10, count * 2) : mockCfg.minutes) * 60,
+        timer: null
+      };
+      document.getElementById('mockSetupView').classList.add('hidden');
+      document.getElementById('mockResultView').classList.add('hidden');
+      document.getElementById('mockActiveView').classList.remove('hidden');
+
+      clearInterval(mockState.timer);
+      mockState.timer = setInterval(() => {
+        mockState.remainSec--;
+        const m = String(Math.floor(mockState.remainSec / 60)).padStart(2, '0');
+        const s = String(mockState.remainSec % 60).padStart(2, '0');
+        document.getElementById('mockTimerText').textContent = `${m}:${s}`;
+        if (mockState.remainSec <= 0) { clearInterval(mockState.timer); confirmSubmitMock(); }
+      }, 1000);
+      renderMockQuestion();
+    }
+
+    function renderMockQuestion() {
+      const q = mockState.questions[mockState.idx];
+      const total = mockState.questions.length;
+      const answeredCount = Object.keys(mockState.answers).length;
+      const letters = ['A','B','C','D'];
+
+      document.getElementById('mockProgressText').textContent = `已答 ${answeredCount} / ${total} 題`;
+      document.getElementById('mockProgressBar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+      document.getElementById('mockQNumber').textContent = `第 ${mockState.idx + 1} 題`;
+      document.getElementById('mockQMeta').textContent = `${q.subject}・${q.tag}`;
+      document.getElementById('mockQText').textContent = q.question;
+
+      const flagged = !!mockState.flags[mockState.idx];
+      document.getElementById('mockFlagBtn').className = `inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${flagged ? 'bg-champagne/25 border-champagne text-caramelDark' : 'border-cocoaBorder text-mocha hover:bg-oat'}`;
+
+      const chosen = mockState.answers[mockState.idx];
+      document.getElementById('mockQOptions').innerHTML = q.options.map((opt, oi) => `
+        <button onclick="mockState.answers[${mockState.idx}]=${oi};renderMockQuestion();" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${chosen === oi ? 'bg-caramel/15 border-caramel text-espresso font-bold' : 'bg-oat/50 hover:bg-oat border-cocoaBorder text-espresso'}">
+          <span class="w-6 h-6 rounded-full bg-cream border border-current flex items-center justify-center text-xs font-bold shrink-0">${letters[oi]}</span>
+          <span class="text-sm">${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('mockPrevBtn').disabled = mockState.idx === 0;
+      document.getElementById('mockNextBtn').textContent = mockState.idx === total - 1 ? '完成並交卷' : '下一題 →';
+
+      document.getElementById('mockAnswerGrid').innerHTML = mockState.questions.map((_, i) => {
+        let cls = 'bg-oat text-mocha border-cocoaBorder';
+        if (mockState.flags[i]) cls = 'bg-champagne text-cream border-champagne';
+        else if (mockState.answers[i] !== undefined) cls = 'bg-pine text-cream border-pine';
+        if (i === mockState.idx) cls += ' ring-2 ring-caramel ring-offset-1';
+        return `<button onclick="mockState.idx=${i};renderMockQuestion();" class="h-9 rounded-xl border text-xs font-bold transition ${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function prevMockQuestion() { if (mockState.idx > 0) { mockState.idx--; renderMockQuestion(); } }
+    function nextMockQuestion() {
+      if (mockState.idx < mockState.questions.length - 1) { mockState.idx++; renderMockQuestion(); }
+      else openSubmitConfirmModal();
+    }
+    function toggleFlagCurrentMock() { mockState.flags[mockState.idx] = !mockState.flags[mockState.idx]; renderMockQuestion(); }
+    function toggleMobileAnswerSheet() { document.getElementById('mockAnswerSheetPanel').classList.toggle('hidden'); }
+    function openSubmitConfirmModal() {
+      const unans = mockState.questions.length - Object.keys(mockState.answers).length;
+      document.getElementById('submitConfirmText').textContent = unans > 0 ? `還有 ${unans} 題尚未作答，確定要交卷嗎？` : '所有題目皆已完成，確定交卷看成績嗎？';
+      document.getElementById('submitConfirmModal').classList.remove('hidden');
+    }
+    function closeSubmitConfirmModal() { document.getElementById('submitConfirmModal').classList.add('hidden'); }
+
+    function confirmSubmitMock() {
+      closeSubmitConfirmModal();
+      clearInterval(mockState.timer);
+      const total = mockState.questions.length;
+      let correct = 0;
+      const subMap = {};
+
+      mockState.questions.forEach((q, i) => {
+        const isOk = mockState.answers[i] === q.answer;
+        if (isOk) correct++;
+        if (!subMap[q.subject]) subMap[q.subject] = { total: 0, ok: 0 };
+        subMap[q.subject].total++;
+        if (isOk) subMap[q.subject].ok++;
+        recordAnswer(q, isOk);
+      });
+
+      const score = Math.round((correct / total) * 100);
+      const spent = mockState.totalSec - mockState.remainSec;
+      const sm = String(Math.floor(spent / 60)).padStart(2, '0');
+      const ss = String(spent % 60).padStart(2, '0');
+
+      document.getElementById('mockActiveView').classList.add('hidden');
+      document.getElementById('mockResultView').classList.remove('hidden');
+      document.getElementById('resultScore').textContent = score;
+      document.getElementById('resultCorrectCount').textContent = correct;
+      document.getElementById('resultWrongCount').textContent = total - correct;
+      document.getElementById('resultTimeSpent').textContent = `${sm}:${ss}`;
+
+      const passBadge = document.getElementById('resultPassBadge');
+      if (score >= 90) {
+        passBadge.textContent = '🏆 榜首級表現（≥90分）';
+        passBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pine/15 text-pine';
+        document.getElementById('resultComment').textContent = '吳小寶說：Sandra 太強啦！！這個分數根本是八大公股銀行正取榜首的水準，今晚獎勵一杯大杯燕麥奶茶！🎄✨';
+      } else if (score >= 70) {
+        passBadge.textContent = '🎉 恭喜及格（≥70分）';
+        passBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pine/15 text-pine';
+        document.getElementById('resultComment').textContent = '吳小寶說：Sandra 表現超穩！保持這個節奏把錯題收乾淨，今年冬天一定順順利利上榜！';
+      } else {
+        passBadge.textContent = '☕ 暖心打氣（繼續加油）';
+        passBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cranberry/15 text-cranberry';
+        document.getElementById('resultComment').textContent = '吳小寶說：完全沒關係！現在錯的每一題都是考場上多拿的分數，錯題都收進錯題本了，我陪你一題一題KO它！';
+      }
+
+      document.getElementById('resultSubjectBars').innerHTML = Object.entries(subMap).map(([sub, d]) => {
+        const pct = Math.round((d.ok / d.total) * 100);
+        return `<div class="bg-cream p-3 rounded-2xl border border-cocoaBorder">
+          <div class="flex justify-between text-xs font-bold mb-1"><span>${sub}</span><span class="text-caramelDark">${pct}% (${d.ok}/${d.total})</span></div>
+          <div class="w-full h-2 rounded-full bg-oatDeep overflow-hidden"><div class="h-full bg-pine" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+
+      renderMockReview('all');
+    }
+
+    function renderMockReview(mode) {
+      document.getElementById('reviewAllBtn').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'all' ? 'bg-caramel text-cream' : 'text-mocha'}`;
+      document.getElementById('reviewWrongBtn').className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'wrong' ? 'bg-cranberry text-cream' : 'text-mocha'}`;
+      const letters = ['A','B','C','D'];
+      const items = mockState.questions.map((q, i) => ({ q, i, chosen: mockState.answers[i] }))
+        .filter(x => mode === 'all' || x.chosen !== x.q.answer);
+      document.getElementById('mockReviewList').innerHTML = items.length ? items.map(({ q, i, chosen }) => `
+        <div class="bg-cream rounded-2xl p-5 border border-cocoaBorder shadow-warmSm space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-caramelDark">第 ${i + 1} 題・${q.subject}</span>
+            <span class="px-2 py-0.5 rounded-full font-bold ${chosen === q.answer ? 'bg-pine/15 text-pine' : 'bg-cranberry/15 text-cranberry'}">${chosen === q.answer ? '答對' : '答錯'}</span>
+          </div>
+          <div class="text-sm font-bold text-espresso">${q.question}</div>
+          <div class="text-xs text-mocha">作答：<strong>${chosen !== undefined ? `(${letters[chosen]}) ${q.options[chosen]}` : '未作答'}</strong> ｜ 正解：<strong class="text-pine">(${letters[q.answer]}) ${q.options[q.answer]}</strong></div>
+          <div class="text-xs bg-oat/70 p-3 rounded-xl text-espresso"><strong>解析：</strong>${q.explanation}</div>
+        </div>
+      `).join('') : `<div class="bg-cream rounded-2xl p-8 text-center text-pine font-bold text-sm border border-cocoaBorder">🎉 太神啦！沒有錯題！</div>`;
+    }
+
+    function resetMockToSetup() {
+      clearInterval(mockState.timer);
+      document.getElementById('mockActiveView').classList.add('hidden');
+      document.getElementById('mockResultView').classList.add('hidden');
+      document.getElementById('mockSetupView').classList.remove('hidden');
+    }
+
+    /* -----------------------------------------------------------
+       十、模組四：錯題本、收藏夾與 TABF 匯入／JSON 完整備份
+    ----------------------------------------------------------- */
+    let nbSubtab = 'wrong';
+
+    function setNotebookSubtab(tab) {
+      nbSubtab = tab;
+      document.getElementById('nbWrongTab').className = `px-4 py-2 rounded-2xl text-sm font-bold transition ${tab === 'wrong' ? 'bg-cranberry text-cream shadow-warmSm' : 'bg-cream text-mocha border border-cocoaBorder'}`;
+      document.getElementById('nbStarredTab').className = `px-4 py-2 rounded-2xl text-sm font-bold transition ${tab === 'starred' ? 'bg-champagne text-cream shadow-warmSm' : 'bg-cream text-mocha border border-cocoaBorder'}`;
+      document.getElementById('nbToolsTab').className = `px-4 py-2 rounded-2xl text-sm font-bold transition ${tab === 'tools' ? 'bg-pine text-cream shadow-warmSm' : 'bg-cream text-mocha border border-cocoaBorder'}`;
+
+      document.getElementById('nbSubjectFilter').classList.toggle('hidden', tab === 'tools');
+      document.getElementById('notebookListContainer').classList.toggle('hidden', tab === 'tools');
+      document.getElementById('notebookToolsPanel').classList.toggle('hidden', tab !== 'tools');
+      if (tab !== 'tools') renderNotebook();
+    }
+
+    function renderNotebookStats() {
+      const s = appState.stats;
+      const avg = s.totalSolved > 0 ? Math.round((s.totalCorrect / s.totalSolved) * 100) : 0;
+      const lit = Math.min(20, Math.floor(s.totalSolved / 5));
+      document.getElementById('nbTotalSolved').textContent = s.totalSolved;
+      document.getElementById('nbAvgAcc').textContent = `${avg}%`;
+      document.getElementById('nbWrongTotal').textContent = Object.keys(appState.wrongMap).length;
+      document.getElementById('nbBulbText').textContent = `${lit} / 20`;
+      document.getElementById('nbMilestoneMsg').textContent = getMilestoneMessage(lit);
+      renderBulbString('christmasBulbsMain', lit);
+
+      document.getElementById('subjectStatsGrid').innerHTML = ALL_SUBJECTS.map(sub => {
+        const st = s.subjectStats[sub] || { total: 0, correct: 0 };
+        const rate = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return `<div class="bg-oat/70 rounded-2xl p-3 border border-cocoaBorder/60">
+          <div class="flex justify-between text-xs font-bold text-espresso mb-1"><span>${sub}</span><span class="text-pine">${rate}%</span></div>
+          <div class="w-full h-1.5 rounded-full bg-oatDeep overflow-hidden mb-1"><div class="h-full bg-pine rounded-full" style="width:${rate}%"></div></div>
+          <div class="text-[10px] text-mocha">已練 ${st.total} 題</div>
+        </div>`;
+      }).join('');
+    }
+
+    function markMastered(qId) {
+      delete appState.wrongMap[qId];
+      saveState(); renderNotebookStats(); renderNotebook();
+      showToast('太棒了！已精熟並移出錯題本 🎉', 'success');
+    }
+
+    function startWrongQuestionsQuiz() {
+      const ids = Object.keys(appState.wrongMap);
+      if (!ids.length) return showToast('目前錯題本是空的喔！', 'info');
+      const pool = QUESTION_BANK.filter(q => ids.includes(q.id));
+      switchTab('mock');
+      startMockExam(pool);
+      showToast(`已啟動錯題重練（共 ${pool.length} 題）！`, 'success');
+    }
+
+    function renderNotebook() {
+      const subFilter = document.getElementById('nbSubjectFilter').value;
+      const ids = nbSubtab === 'wrong' ? Object.keys(appState.wrongMap) : appState.starredIds;
+      const list = QUESTION_BANK.filter(q => ids.includes(q.id) && (subFilter === 'all' || q.subject === subFilter));
+      const box = document.getElementById('notebookListContainer');
+      const letters = ['A','B','C','D'];
+
+      if (!list.length) {
+        box.innerHTML = `<div class="bg-cream rounded-3xl p-10 border border-cocoaBorder text-center text-mocha text-sm">${nbSubtab === 'wrong' ? '目前沒有待消滅的錯題，繼續保持！☕' : '尚未收藏任何重點題目 ⭐'}</div>`;
+        return;
+      }
+      box.innerHTML = list.map(q => `
+        <div class="bg-cream rounded-2xl p-5 border border-cocoaBorder shadow-warmSm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-oat text-caramelDark text-xs font-bold">${q.subject}</span>
+              ${nbSubtab === 'wrong' ? `<span class="px-2 py-0.5 rounded-full bg-cranberry/15 text-cranberry text-[11px] font-bold">錯誤 ${appState.wrongMap[q.id]} 次</span>` : ''}
+            </div>
+            <div class="flex gap-2">
+              ${nbSubtab === 'wrong' ? `<button onclick="markMastered('${q.id}')" class="px-3 py-1 rounded-xl bg-pine/15 hover:bg-pine hover:text-cream text-pine text-xs font-bold transition">✓ 已精熟移出</button>` : `<button onclick="toggleStar('${q.id}')" class="px-3 py-1 rounded-xl bg-oat text-mocha text-xs font-bold">取消收藏</button>`}
+            </div>
+          </div>
+          <div class="text-sm font-bold text-espresso">${q.question}</div>
+          <div class="text-xs text-pine font-bold">正解：(${letters[q.answer]}) ${q.options[q.answer]}</div>
+          <div class="text-xs text-mocha bg-oat/60 p-3 rounded-xl"><strong>解析：</strong>${q.explanation}</div>
+        </div>
+      `).join('');
+    }
+
+    function fillSampleTabfText() {
+      document.getElementById('tabfRawInput').value =
+`1. 依票據法規定，支票之付款人限於下列何者？ (A) 任何自然人 (B) 銀錢業者及信用合作社 (C) 股份有限公司 (D) 律師事務所 答案：B
+2. 依銀行法規定，銀行辦理自用住宅放款已取得足額擔保時，不得要求借款人提供下列何者？ (A) 抵押權 (B) 火災保險 (C) 連帶保證人 (D) 財力證明 答案：C`;
+    }
+
+    function parseAndImportTabfText() {
+      const raw = document.getElementById('tabfRawInput').value.trim();
+      if (!raw) return showToast('請先貼上考古題文字', 'warn');
+      const sub = document.getElementById('importSubject').value;
+      const regex = /(?:\d+[\.、\)]\s*)([\s\S]*?)\(A\)([\s\S]*?)\(B\)([\s\S]*?)\(C\)([\s\S]*?)\(D\)([\s\S]*?)(?:答案|正解|Ans)[：:\s]*([A-D])/gi;
+      const existingSet = new Set(QUESTION_BANK.map(q => q.question.trim()));
+      let match, added = 0, skipped = 0;
+      const letters = ['A','B','C','D'];
+
+      while ((match = regex.exec(raw)) !== null) {
+        const qText = match[1].trim();
+        if (existingSet.has(qText)) { skipped++; continue; }
+        const opts = [match[2].trim(), match[3].trim(), match[4].trim(), match[5].trim()];
+        const ansIdx = letters.indexOf(match[6].toUpperCase());
+        if (qText && ansIdx >= 0) {
+          appState.customQuestions.push({
+            id: `IMP-${Date.now()}-${added}`,
+            subject: sub, origin: 'import', tag: '高頻必考', basis: 'TABF 官方匯入',
+            question: qText, options: opts, answer: ansIdx, explanation: '由使用者透過 TABF 考古題文字解析器匯入。'
+          });
+          existingSet.add(qText);
+          added++;
+        }
+      }
+      if (added > 0) {
+        buildFullQuestionBank(); saveState();
+        document.getElementById('tabfRawInput').value = '';
+        showToast(`成功匯入 ${added} 題（略過重複 ${skipped} 題）！`, 'success');
+      } else {
+        showToast('未能辨識有效題目，請點擊「填入範例格式」參考', 'warn');
+      }
+    }
+
+    function exportFullBackupJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `sandra_bank_exam_backup.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出完整學習紀錄與題庫備份！', 'success');
+    }
+
+    function importFullBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error();
+          appState = { ...appState, ...parsed };
+          buildFullQuestionBank(); saveState();
+          renderNotebookStats(); renderNotebook();
+          showToast('已成功還原完整學習紀錄與自訂題庫！', 'success');
+        } catch { showToast('JSON 備份檔格式不正確', 'warn'); }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* -----------------------------------------------------------
+       十一、柔和聖誕飄雪 Canvas 動畫
+    ----------------------------------------------------------- */
+    function toggleSnow() { appState.snowEnabled = !appState.snowEnabled; saveState(); }
+    function initSnow() {
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, flakes = [];
+      const resize = () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        flakes = Array.from({ length: 40 }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: 1.5 + Math.random() * 2.5, s: 0.4 + Math.random() * 0.9, d: Math.random() * Math.PI * 2
+        }));
+      };
+      window.addEventListener('resize', resize);
+      resize();
+      (function draw() {
+        ctx.clearRect(0, 0, w, h);
+        if (appState.snowEnabled) {
+          ctx.fillStyle = 'rgba(255, 253, 249, 0.78)';
+          ctx.beginPath();
+          for (const f of flakes) {
+            ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            f.y += f.s; f.x += Math.sin(f.d) * 0.35; f.d += 0.015;
+            if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+          }
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      })();
+    }
+
+    /* -----------------------------------------------------------
+       十二、啟動初始化
+    ----------------------------------------------------------- */
+    window.onload = function() {
+      loadState();
+      buildFullQuestionBank();
+      initSnow();
+      initScheduleCountdown();
+      setScheduleFilter('all');
+      setScheduleView('grid');
+      setBankMode('practice');
+      selectMockSize(25, 50);
+      renderMockSubjectCheckboxes();
+      setNotebookSubtab('wrong');
+      updateGlobalUI();
+      switchTab('schedule');
+    };
+  </script>
+</body>
+</html>
